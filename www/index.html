@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Near Jobs | Healthcare Network</title>
+    <style>
+        :root { --primary-blue: #0a66c2; --hover-blue: #004182; --bg-white: #ffffff; --bg-body: #f3f2ef; --text-main: #000000e6; --text-secondary: #00000099; --border-color: #e0dfdc; --notif-red: #e11d48; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        body { background-color: var(--bg-body); color: var(--text-main); padding-top: 80px; padding-bottom: 75px; min-height: 100vh; overflow-x: hidden; }
+
+        /* --- Header Fix: Normal Professional Size --- */
+        header { background-color: var(--bg-white); padding: 0 15px; display: flex; justify-content: space-between; align-items: center; position: fixed; top: 0; left:0; width: 100%; height: 70px; z-index: 1000; border-bottom: 1px solid var(--border-color); box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .logo-img { height: 42px !important; width: auto; cursor: pointer; object-fit: contain; }
+        .header-profile { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #e2e8f0; cursor: pointer; border: 1px solid var(--border-color); }
+
+        /* --- HIGH LEVEL SEARCH BAR --- */
+        .header-center { flex: 1; display: flex; justify-content: flex-end; align-items: center; padding-left: 15px; }
+        .search-wrap { display: flex; align-items: center; background: #eef3f8; border-radius: 25px; transition: 0.3s; padding: 0 12px; height: 42px; width: 100%; max-width: 250px; border: 1px solid transparent; }
+        .search-wrap:focus-within { border-color: var(--primary-blue); background: white; max-width: 300px; }
+        .search-input { border: none; background: transparent; outline: none; width: 100%; font-size: 14px; padding-left: 8px; color: var(--text-main); }
+        .glass-icon { color: var(--text-secondary); display: flex; align-items: center; }
+
+        /* --- Feed & Cards --- */
+        main { max-width: 580px; width: 100%; margin: 0 auto; padding: 0 10px; }
+        .post-card { background: var(--bg-white); border: 1px solid var(--border-color); border-radius: 12px; margin-bottom: 15px; padding-top: 15px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .post-header { display: flex; padding: 0 15px 12px; align-items: center; cursor: pointer; }
+        .post-avatar { width: 45px; height: 45px; border-radius: 50%; margin-right: 12px; border: 1px solid #eee; object-fit: cover; }
+        .user-name { font-size: 15px; font-weight: 700; color: var(--text-main); }
+        .post-loc-info { font-size: 11.5px; color: var(--text-secondary); font-weight: 500; }
+
+        .post-content { padding: 0 15px 12px; cursor: pointer; }
+        .post-title { font-size: 17px; font-weight: 700; color: var(--primary-blue); margin-bottom: 5px; }
+        .post-desc { font-size: 14.5px; line-height: 1.5; color: #333; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+
+        /* --- Collage System --- */
+        .collage-box { display: grid; gap: 2px; background: #ddd; margin-top: 5px; cursor: pointer; }
+        .grid-1 img { width: 100%; height: 320px; object-fit: cover; }
+        .grid-2 { grid-template-columns: 1fr 1fr; }
+        .grid-2 img { width: 100%; height: 240px; object-fit: cover; }
+        .grid-3 { grid-template-columns: 1fr 1fr; grid-template-rows: 140px 140px; }
+        .grid-3 img:first-child { grid-row: span 2; height: 282px; width: 100%; object-fit: cover; }
+        .grid-3 img:not(:first-child) { height: 140px; width: 100%; object-fit: cover; }
+
+        /* --- Actions --- */
+        .stats-bar { padding: 12px 15px; display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary); border-bottom: 1px solid #f1f1f1; }
+        .post-actions { display: flex; padding: 2px 0; border-bottom: 1px solid #f1f1f1; }
+        .action-btn { flex: 1; background: none; border: none; padding: 12px 0; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--text-secondary); font-size: 14px; font-weight: 600; }
+        .action-btn.liked { color: var(--primary-blue); }
+        .action-btn svg { width: 20px; height: 20px; fill: currentColor; }
+
+        /* --- Inline Comment Section --- */
+        .cmt-section { padding: 15px; background: #fafafa; border-top: 1px solid #eee; display: none; }
+        .cmt-list { max-height: 250px; overflow-y: auto; margin-bottom: 12px; }
+        .cmt-item { background: #fff; padding: 10px; border-radius: 8px; margin-bottom: 8px; border: 1px solid #eee; position: relative; }
+        .cmt-user { font-weight: 700; font-size: 13px; color: var(--primary-blue); margin-bottom: 2px; display: block; }
+        .cmt-txt { font-size: 13.5px; color: #333; line-height: 1.4; word-break: break-word;}
+        .cmt-ctrl { position: absolute; top: 8px; right: 8px; display: flex; gap: 10px; }
+        .cmt-btn { background: none; border: none; font-size: 10px; cursor: pointer; font-weight: 700; color: var(--text-secondary); }
+
+        .cmt-input-box { display: flex; gap: 10px; }
+        .cmt-input { flex: 1; padding: 10px 15px; border: 1px solid #ddd; border-radius: 20px; outline: none; font-size: 14px; }
+        .cmt-btn-send { background: var(--primary-blue); color: #fff; border: none; padding: 0 18px; border-radius: 20px; font-weight: 700; cursor: pointer; }
+
+        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--bg-white); display: flex; justify-content: space-around; padding: 8px 0 10px; border-top: 1px solid var(--border-color); z-index: 1000; }
+        .nav-link { position: relative; text-decoration: none; color: var(--text-secondary); display: flex; flex-direction: column; align-items: center; flex: 1; border: none; background: none; cursor: pointer; }
+        .nav-link.active { color: var(--primary-blue); }
+        .nav-link svg { width: 24px; height: 24px; fill: currentColor; }
+        .nav-link span { font-size: 10px; font-weight: 600; margin-top: 3px;}
+        .chat-badge { position: absolute; top: -3px; right: calc(50% - 18px); background-color: var(--notif-red); color: white; font-size: 9px; font-weight: bold; padding: 2px 5px; border-radius: 10px; border: 2px solid var(--bg-white); display: none; }
+
+        .loader-box { text-align: center; padding: 40px; }
+        .spinner { width: 35px; height: 35px; border: 3px solid #f3f3f3; border-top: 3px solid var(--primary-blue); border-radius: 50%; animation: spin 1s linear infinite; display: inline-block; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left"><img src="images/logo.png" class="logo-img" onclick="location.reload()"></div>
+        <div class="header-center">
+            <div class="search-wrap">
+                <span class="glass-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20"><path d="M21 19.5L15.3 14c1.2-1.6 1.7-3.5 1.4-5.5-.4-2.8-2.6-5.1-5.4-5.4-4-.4-7.3 2.9-7 6.9.3 2.8 2.6 5 5.4 5.4 1.8.2 3.5-.2 5-1.2l5.8 5.6c.4.4 1 .4 1.4 0 .4-.4.4-1.1 0-1.5zM10.5 15c-2.8 0-5-2.2-5-5s2.2-5 5-5 5 2.2 5 5-2.2 5-5 5z"/></svg>
+                </span>
+                <input type="text" class="search-input" id="search-in" placeholder="Search Doctor, Nurse, City..." oninput="highLevelSearch()">
+            </div>
+        </div>
+        <div class="header-right"><img id="head-pic" class="header-profile" onclick="guardNav('profile.html')" src="https://ui-avatars.com/api/?name=Guest"></div>
+    </header>
+
+    <main>
+        <div id="feed"></div>
+        <div id="loading" class="loader-box"><div class="spinner"></div></div>
+        <div id="no-res" class="hidden" style="text-align:center; padding:50px; color:var(--text-secondary);">No results found. Try searching something else.</div>
+    </main>
+
+    <div class="bottom-nav">
+        <button class="nav-link active" onclick="window.scrollTo(0,0)"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></button>
+        <button class="nav-link" onclick="guardNav('my-posts.html')"><svg viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM14 17H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg><span>My Posts</span></button>
+        <button class="nav-link" onclick="document.getElementById('post-sheet').style.display='flex'"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg><span>Post</span></button>
+        <button class="nav-link" onclick="guardNav('chats-request.html')">
+            <div id="chat-badge" class="chat-badge">0</div>
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
+            <span>Chats</span>
+        </button>
+        <button class="nav-link" onclick="guardNav('profile.html')"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span>Profile</span></button>
+    </div>
+
+    <div id="post-sheet" style="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);display:none;z-index:2000;justify-content:center;align-items:flex-end;" onclick="this.style.display='none'">
+        <div style="background:white;width:100%;max-width:500px;border-radius:20px 20px 0 0;padding:25px;" onclick="event.stopPropagation()">
+            <a href="employer.html" style="display:block;padding:15px;text-decoration:none;color:#333;border-bottom:1px solid #eee;font-weight:700;">💼 Hire Medical Staff</a>
+            <a href="candidate.html" style="display:block;padding:15px;text-decoration:none;color:#333;font-weight:700;">👤 Find Medical Work</a>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, collection, query, orderBy, limit, getDocs, doc, getDoc, updateDoc, serverTimestamp, arrayUnion, arrayRemove, addDoc, deleteDoc, where, onSnapshot, increment } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const mainConfig = { apiKey: "AIzaSyD4Cfni7D2Kk_t6qeZ4jcWesIabnSM15mk", authDomain: "jobs-45cc9.firebaseapp.com", projectId: "jobs-45cc9", storageBucket: "jobs-45cc9.firebasestorage.app", messagingSenderId: "21065686301", appId: "1:21065686301:web:f461ea1b8aabe2fa5895f4" };
+        const chatConfig = { apiKey: "AIzaSyASgMlWAUfFFOl-pApiUEB__XAHzlo-9iI", authDomain: "chat-jobs.firebaseapp.com", projectId: "chat-jobs", storageBucket: "chat-jobs.firebasestorage.app", messagingSenderId: "677491029418", appId: "1:677491029418:web:06a2522de5a4fc7d4467d3" };
+
+        const mainApp = initializeApp(mainConfig);
+        const chatApp = initializeApp(chatConfig, "ChatApp");
+        const auth = getAuth(mainApp);
+        const db = getFirestore(mainApp);
+        const dbChat = getFirestore(chatApp);
+
+        let currentUser = null, postsArr = [], userCity = "";
+
+        // --- BACKGROUND LOCATION TRACKING ---
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(async (pos) => {
+                try {
+                    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${pos.coords.latitude}&lon=${pos.coords.longitude}`);
+                    const data = await res.json();
+                    userCity = data.address.city || data.address.town || "";
+                    loadPosts(); 
+                } catch(e) {}
+            });
+        }
+
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            loadPosts();
+            if(user) {
+                getDoc(doc(db, "users", user.uid)).then(s => {
+                    if(s.exists()) document.getElementById('head-pic').src = s.data().profilePicUrl || `https://ui-avatars.com/api/?name=${s.data().fullName}`;
+                });
+                listenToChatBadge();
+            }
+        });
+
+        // --- REALTIME FEED & LIVE SORTING ---
+        async function loadPosts() {
+            const snap = await getDocs(query(collection(db, "posts"), orderBy("createdAt", "desc"), limit(40)));
+            postsArr = [];
+            snap.forEach(d => postsArr.push({id: d.id, ...d.data()}));
+            
+            // Prioritize User City
+            if(userCity) postsArr.sort((a,b) => (b.location?.includes(userCity)) - (a.location?.includes(userCity)));
+            
+            renderFeed(postsArr);
+            document.getElementById('loading').classList.add('hidden');
+        }
+
+        function renderFeed(list) {
+            const feed = document.getElementById('feed');
+            feed.innerHTML = "";
+            if(list.length === 0) { document.getElementById('no-res').classList.remove('hidden'); return; }
+            else { document.getElementById('no-res').classList.add('hidden'); }
+
+            list.forEach(p => {
+                const isLiked = p.likes?.includes(currentUser?.uid);
+                const card = document.createElement('div');
+                card.className = 'post-card';
+                card.innerHTML = `
+                    <div class="post-header" onclick="location.href='wid.html?uid=${p.posterId}'">
+                        <img src="${p.posterPic || 'https://via.placeholder.com/50'}" class="post-avatar">
+                        <div>
+                            <div class="user-name">${p.posterName}</div>
+                            <div class="post-loc-info">${p.location} • ${p.category}</div>
+                        </div>
+                    </div>
+                    <div class="post-content" onclick="location.href='posts.html?id=${p.id}'">
+                        <div class="post-title">${p.title}</div>
+                        <div class="post-desc">${p.desc}</div>
+                    </div>
+                    ${p.media ? renderCollage(p.media) : ''}
+                    <div class="stats-bar">
+                        <span id="l-count-${p.id}">${(p.likes || []).length} Likes</span>
+                        <span id="c-count-${p.id}">${p.commentsCount || 0} Comments</span>
+                    </div>
+                    <div class="post-actions">
+                        <button class="action-btn ${isLiked?'liked':''}" onclick="doLike('${p.id}', this)">
+                            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> Like
+                        </button>
+                        <button class="action-btn" onclick="toggleLocalCmts('${p.id}')">
+                            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Comment
+                        </button>
+                        <button class="action-btn" onclick="shareNative('${p.id}')">
+                            <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg> Share
+                        </button>
+                    </div>
+                    <div class="comment-section" id="cmt-box-${p.id}">
+                        <div class="cmt-list" id="cmt-list-${p.id}"></div>
+                        <div class="cmt-input-box">
+                            <input type="text" class="cmt-input" id="cmt-in-${p.id}" placeholder="Write a comment...">
+                            <button class="cmt-btn-send" onclick="sendLocalCmt('${p.id}')">Post</button>
+                        </div>
+                    </div>
+                `;
+                feed.appendChild(card);
+            });
+        }
+
+        function renderCollage(media) {
+            const count = Math.min(media.length, 3);
+            let h = `<div class="collage-box grid-${count}">`;
+            for(let i=0; i<count; i++) h += `<img src="${media[i].url}">`;
+            return h + `</div>`;
+        }
+
+        // --- HIGH LEVEL SEARCH (SCAN ALL RELEVANT FIELDS) ---
+        window.highLevelSearch = () => {
+            const q = document.getElementById('search-in').value.toLowerCase();
+            const res = postsArr.filter(p => 
+                p.title?.toLowerCase().includes(q) || 
+                p.desc?.toLowerCase().includes(q) || 
+                p.location?.toLowerCase().includes(q) ||
+                p.category?.toLowerCase().includes(q) ||
+                p.posterName?.toLowerCase().includes(q)
+            );
+            renderFeed(res);
+        };
+
+        // --- INLINE COMMENTS (REALTIME & FAST) ---
+        window.toggleLocalCmts = async (pid) => {
+            const box = document.getElementById(`cmt-box-${pid}`);
+            box.style.display = box.style.display === 'block' ? 'none' : 'block';
+            if(box.style.display === 'block') {
+                const list = document.getElementById(`cmt-list-${pid}`);
+                list.innerHTML = "Loading...";
+                onSnapshot(query(collection(db, "posts", pid, "comments"), orderBy("createdAt", "asc")), (snap) => {
+                    list.innerHTML = "";
+                    document.getElementById(`c-count-${pid}`).innerText = snap.size + " Comments";
+                    snap.forEach(d => {
+                        const c = d.data();
+                        const isMe = c.userId === currentUser?.uid;
+                        list.innerHTML += `
+                            <div class="cmt-item">
+                                <span class="cmt-user">${c.userName}</span>
+                                <div class="cmt-txt" id="txt-${d.id}">${c.text}</div>
+                                ${isMe ? `<div class="cmt-ctrl"><button class="cmt-btn" onclick="editLocalCmt('${pid}','${d.id}')">Edit</button><button class="cmt-btn" style="color:red" onclick="deleteLocalCmt('${pid}','${d.id}')">Delete</button></div>` : ''}
+                            </div>`;
+                    });
+                });
+            }
+        };
+
+        window.sendLocalCmt = async (pid) => {
+            const inp = document.getElementById(`cmt-in-${pid}`);
+            if(!inp.value.trim() || !currentUser) return;
+            const text = inp.value; inp.value = "";
+            await addDoc(collection(db, "posts", pid, "comments"), { text: text, userId: currentUser.uid, userName: currentUser.displayName || "User", createdAt: serverTimestamp() });
+            await updateDoc(doc(db, "posts", pid), { commentsCount: increment(1) });
+        };
+
+        window.deleteLocalCmt = async (pid, cid) => {
+            if(confirm("Delete comment?")) {
+                await deleteDoc(doc(db, "posts", pid, "comments", cid));
+                await updateDoc(doc(db, "posts", pid), { commentsCount: increment(-1) });
+            }
+        };
+
+        window.editLocalCmt = async (pid, cid) => {
+            const old = document.getElementById(`txt-${cid}`).innerText;
+            const nt = prompt("Edit comment:", old);
+            if(nt && nt !== old) await updateDoc(doc(db, "posts", pid, "comments", cid), { text: nt });
+        };
+
+        window.doLike = async (pid, btn) => {
+            if(!currentUser) return guardNav('login.html');
+            const isL = btn.classList.contains('liked');
+            btn.classList.toggle('liked');
+            const countEl = document.getElementById(`l-count-${pid}`);
+            let cCount = parseInt(countEl.innerText);
+            countEl.innerText = (isL ? cCount - 1 : cCount + 1) + " Likes";
+            await updateDoc(doc(db, "posts", pid), { likes: isL ? arrayRemove(currentUser.uid) : arrayUnion(currentUser.uid) });
+        };
+
+        window.shareNative = (id) => navigator.share({ url: window.location.origin + "/posts.html?id=" + id });
+
+        function listenToChatBadge() {
+            onSnapshot(query(collection(dbChat, "chatRooms"), where("participants", "array-contains", currentUser.uid)), (snap) => {
+                let c = 0; snap.forEach(d => { if(d.data().lastSenderId !== currentUser.uid && !d.data().readBy?.includes(currentUser.uid)) c++; });
+                const b = document.getElementById('chat-badge'); b.innerText = c; b.style.display = c > 0 ? 'block' : 'none';
+            });
+        }
+
+        window.guardNav = (u) => currentUser ? location.href=u : location.href='login.html';
+    </script>
+</body>
+</html>

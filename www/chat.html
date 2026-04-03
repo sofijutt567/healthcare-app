@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Chat | Near Jobs</title>
+    <style>
+        :root {
+            --primary-blue: #0a66c2;
+            --bg-white: #ffffff;
+            --bg-body: #e5ddd5;
+            --text-main: #000000e6;
+            --text-secondary: #00000099;
+            --msg-me: #dcf8c6;
+            --msg-them: #ffffff;
+            --tick-blue: #53bdeb;
+            --tick-gray: rgba(0,0,0,0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        html, body { height: 100%; width: 100%; overflow: hidden; }
+        body { background-color: var(--bg-body); display: flex; flex-direction: column; position: fixed; top: 0; bottom: 0; left: 0; right: 0; }
+
+        /* Header */
+        header { flex: 0 0 65px; background-color: var(--primary-blue); padding: 0 15px; display: flex; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1); color: white; z-index: 10; }
+        .back-btn { background: none; border: none; cursor: pointer; color: white; display: flex; align-items: center; margin-right: 10px; padding: 5px;}
+        .back-btn svg { width: 26px; height: 26px; fill: currentColor; }
+        .chat-user-info { display: flex; align-items: center; flex: 1; cursor: pointer;}
+        .chat-avatar { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; background: #eee; margin-right: 12px; border: 1px solid rgba(255,255,255,0.3);}
+        .chat-name { font-size: 16px; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 180px; }
+        .chat-status { font-size: 11px; font-weight: 500; opacity: 0.9;}
+
+        /* Chat Area */
+        main#chat-area { 
+            flex: 1 1 auto; overflow-y: auto; padding: 15px 10px; display: flex; flex-direction: column; gap: 8px; 
+            background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png'); 
+            background-size: cover; background-attachment: fixed; scroll-behavior: smooth;
+        }
+        
+        .msg-row { display: flex; width: 100%; margin-bottom: 2px; }
+        .msg-row.me { justify-content: flex-end; }
+        .msg-row.them { justify-content: flex-start; }
+
+        .msg-bubble { max-width: 78%; padding: 6px 10px 6px 12px; border-radius: 8px; font-size: 14.5px; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.1); word-wrap: break-word; color: #111; display: flex; flex-direction: column;}
+        .msg-row.me .msg-bubble { background-color: var(--msg-me); border-top-right-radius: 0; }
+        .msg-row.them .msg-bubble { background-color: var(--msg-them); border-top-left-radius: 0; }
+
+        .msg-media { max-width: 100%; border-radius: 6px; margin-bottom: 5px; cursor: pointer; max-height: 250px; object-fit: cover;}
+        .msg-audio { width: 220px; height: 45px; outline: none; }
+        
+        .msg-meta { display: flex; justify-content: flex-end; align-items: center; gap: 4px; margin-top: 2px; align-self: flex-end; }
+        .msg-time { font-size: 10px; color: rgba(0,0,0,0.45); }
+        .msg-tick svg { width: 15px; height: 15px; fill: var(--tick-gray); display: block; }
+        .msg-tick.read svg { fill: var(--tick-blue); }
+
+        /* Input Area */
+        .input-area { flex: 0 0 auto; background: #f0f0f0; padding: 10px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; align-items: flex-end; gap: 8px; z-index: 10; }
+        .attach-btn { background: none; border: none; padding: 8px; cursor: pointer; color: #54656f; }
+        .attach-btn svg { width: 26px; height: 26px; fill: currentColor; transform: rotate(45deg); }
+        .input-box { flex: 1; background: white; border-radius: 20px; padding: 10px 15px; border: none; outline: none; font-size: 15px; max-height: 120px; overflow-y: auto; resize: none; }
+        .action-circle-btn { width: 45px; height: 45px; border-radius: 50%; border: none; display: flex; justify-content: center; align-items: center; color: white; cursor: pointer; flex-shrink: 0; box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
+        .btn-mic { background-color: #00a884; }
+        .btn-mic.recording { background-color: #d32f2f; animation: pulse 1.5s infinite; }
+        .btn-send { background-color: var(--primary-blue); display: none; }
+
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+        /* Overlays */
+        .viewer { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2000; display: none; flex-direction: column; justify-content: center; align-items: center; }
+        .viewer-close { position: absolute; top: 20px; right: 20px; color: white; font-size: 35px; background: none; border: none; }
+        .viewer-content { max-width: 95%; max-height: 80vh; border-radius: 8px; }
+        .loader-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.8); z-index: 3000; display: none; flex-direction: column; justify-content: center; align-items: center; }
+        .spinner { width: 40px; height: 40px; border: 4px solid #e0dfdc; border-top: 4px solid var(--primary-blue); border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <button class="back-btn" onclick="location.href='chats-request.html'">
+            <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"></path></svg>
+        </button>
+        <div class="chat-user-info" id="head-user-info">
+            <img src="https://ui-avatars.com/api/?name=User" id="target-pic" class="chat-avatar">
+            <div>
+                <div id="target-name" class="chat-name">Loading...</div>
+                <div class="chat-status">Online</div>
+            </div>
+        </div>
+    </header>
+
+    <main id="chat-area"></main>
+
+    <div class="input-area">
+        <button class="attach-btn" onclick="document.getElementById('file-input').click()">
+            <svg viewBox="0 0 24 24"><path d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5a2.5 2.5 0 015 0v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5a2.5 2.5 0 005 0V5c0-3.31-2.69-6-6-6S3 1.69 3 5v11.5c0 3.86 3.14 7 7 7s7-3.14 7-7V6h-1.5z"/></svg>
+        </button>
+        <input type="file" id="file-input" accept="image/*,video/*" class="hidden" onchange="handleFileUpload(event)">
+        <textarea id="msg-input" class="input-box" placeholder="Type a message..." rows="1" oninput="toggleSendBtn()"></textarea>
+        <button id="mic-btn" class="action-circle-btn btn-mic" onclick="toggleRecording()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.91-3c-.49 0-.9.39-.9.88 0 2.76-2.24 5-5 5s-5-2.24-5-5c0-.49-.41-.88-.9-.88s-.9.39-.9.88c0 3.38 2.51 6.18 5.8 6.72V22h2v-3.32c3.29-.54 5.8-3.34 5.8-6.72 0-.49-.41-.88-.9-.88z"/></svg>
+        </button>
+        <button id="send-btn" class="action-circle-btn btn-send" onclick="sendTextMsg()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+    </div>
+
+    <div id="media-viewer" class="viewer">
+        <button class="viewer-close" onclick="closeViewer()">×</button>
+        <div id="viewer-content-box"></div>
+    </div>
+
+    <div id="upload-loader" class="loader-overlay">
+        <div class="spinner"></div>
+        <div style="margin-top:15px; font-weight:700; color:var(--primary-blue);" id="loader-text">Sending...</div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, doc, getDoc, collection, addDoc, setDoc, updateDoc, query, orderBy, onSnapshot, serverTimestamp, arrayUnion } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const mainConfig = { apiKey: "AIzaSyD4Cfni7D2Kk_t6qeZ4jcWesIabnSM15mk", authDomain: "jobs-45cc9.firebaseapp.com", projectId: "jobs-45cc9", storageBucket: "jobs-45cc9.firebasestorage.app", messagingSenderId: "21065686301", appId: "1:21065686301:web:f461ea1b8aabe2fa5895f4" };
+        const chatConfig = { apiKey: "AIzaSyASgMlWAUfFFOl-pApiUEB__XAHzlo-9iI", authDomain: "chat-jobs.firebaseapp.com", projectId: "chat-jobs", storageBucket: "chat-jobs.firebasestorage.app", messagingSenderId: "677491029418", appId: "1:677491029418:web:06a2522de5a4fc7d4467d3" };
+
+        const mainApp = initializeApp(mainConfig);
+        const chatApp = initializeApp(chatConfig, "ChatApp");
+        const auth = getAuth(mainApp);
+        const dbMain = getFirestore(mainApp);
+        const dbChat = getFirestore(chatApp);
+
+        const CLOUD_NAME = "dovw8vqvc"; 
+        const UPLOAD_PRESET = "chats data"; 
+        const MAX_FILE_SIZE = 2 * 1024 * 1024; // 2MB Limit
+
+        let currentUser = null, targetUid = new URLSearchParams(window.location.search).get('uid'), chatId = null;
+        let mediaRecorder, audioChunks = [], isRecording = false;
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) { location.href = 'login.html'; return; }
+            currentUser = user;
+            if (!targetUid) { location.href = 'chats-request.html'; return; }
+            
+            chatId = currentUser.uid < targetUid ? `${currentUser.uid}_${targetUid}` : `${targetUid}_${currentUser.uid}`;
+            
+            loadTargetUser();
+            listenToMessages();
+            markRoomAsRead();
+        });
+
+        async function markRoomAsRead() {
+            if(!chatId || !currentUser) return;
+            // Badge khatam karne ke liye room mein user ki ID add karo
+            await updateDoc(doc(dbChat, "chatRooms", chatId), { 
+                readBy: arrayUnion(currentUser.uid) 
+            }).catch(() => {});
+        }
+
+        async function loadTargetUser() {
+            const snap = await getDoc(doc(dbMain, "users", targetUid));
+            if(snap.exists()){
+                const u = snap.data();
+                document.getElementById('target-name').innerText = u.facilityName || u.fullName;
+                document.getElementById('target-pic').src = u.profilePicUrl || `https://ui-avatars.com/api/?name=${u.fullName}`;
+            }
+        }
+
+        function listenToMessages() {
+            const q = query(collection(dbChat, "chats", chatId, "messages"), orderBy("createdAt", "asc"));
+            const chatArea = document.getElementById('chat-area');
+            
+            onSnapshot(q, (snapshot) => {
+                snapshot.docChanges().forEach((change) => {
+                    if (change.type === "added") {
+                        const msg = change.doc.data();
+                        renderMessage(msg, change.doc.id);
+                        
+                        // SEEN LOGIC: Dusre ka message seen karo
+                        if (msg.senderId !== currentUser.uid && msg.status !== 'read') {
+                            updateDoc(doc(dbChat, "chats", chatId, "messages", change.doc.id), { status: 'read' });
+                            markRoomAsRead(); // Naya message aya to badge phir se clear karo
+                        }
+                    }
+                    if (change.type === "modified") {
+                        const msg = change.doc.data();
+                        const el = document.getElementById(`tick-${change.doc.id}`);
+                        if (el && msg.status === 'read') el.classList.add('read');
+                    }
+                });
+                chatArea.scrollTop = chatArea.scrollHeight;
+            });
+        }
+
+        function renderMessage(msg, id) {
+            if(document.getElementById(`msg-${id}`)) return;
+            const isMe = msg.senderId === currentUser.uid;
+            const time = msg.createdAt ? msg.createdAt.toDate().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : "Sending...";
+            
+            let mediaHtml = "";
+            if(msg.mediaUrl) {
+                if(msg.mediaType === 'image') mediaHtml = `<img src="${msg.mediaUrl}" class="msg-media" onclick="openViewer('${msg.mediaUrl}','img')">`;
+                else if(msg.mediaType === 'video') mediaHtml = `<video src="${msg.mediaUrl}" class="msg-media" controls></video>`;
+                else if(msg.mediaType === 'audio') mediaHtml = `<audio src="${msg.mediaUrl}" class="msg-audio" controls></audio>`;
+            }
+
+            const tickHtml = isMe ? `<span id="tick-${id}" class="msg-tick ${msg.status==='read'?'read':''}"><svg viewBox="0 0 24 24"><path d="M18 7l-1.41-1.41-6.34 6.34 1.41 1.41L18 7zm4.24-1.41L11.66 16.17 7.48 12l-1.41 1.41L11.66 19l12-12-1.42-1.41zM.41 13.41L6 19l1.41-1.41L1.83 12 .41 13.41z"/></svg></span>` : "";
+
+            const div = document.createElement('div');
+            div.id = `msg-${id}`;
+            div.className = `msg-row ${isMe ? 'me' : 'them'}`;
+            div.innerHTML = `<div class="msg-bubble">${mediaHtml}${msg.text?`<div>${msg.text}</div>`:''}<div class="msg-meta"><span class="msg-time">${time}</span>${tickHtml}</div></div>`;
+            document.getElementById('chat-area').appendChild(div);
+        }
+
+        window.toggleSendBtn = () => {
+            const val = document.getElementById('msg-input').value.trim();
+            document.getElementById('mic-btn').style.display = val ? 'none' : 'flex';
+            document.getElementById('send-btn').style.display = val ? 'flex' : 'none';
+        };
+
+        window.sendTextMsg = async () => {
+            const txt = document.getElementById('msg-input').value.trim();
+            if(!txt) return;
+            document.getElementById('msg-input').value = "";
+            toggleSendBtn();
+            await addDoc(collection(dbChat, "chats", chatId, "messages"), { text: txt, senderId: currentUser.uid, createdAt: serverTimestamp(), status: 'sent' });
+            updateRoom(txt);
+        };
+
+        async function updateRoom(txt) {
+            await setDoc(doc(dbChat, "chatRooms", chatId), { participants: [currentUser.uid, targetUid], lastMessage: txt, lastSenderId: currentUser.uid, readBy: [currentUser.uid], updatedAt: serverTimestamp() }, { merge: true });
+        }
+
+        async function uploadCloud(file) {
+            const formData = new FormData();
+            formData.append('file', file); formData.append('upload_preset', UPLOAD_PRESET);
+            const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/auto/upload`, { method: 'POST', body: formData });
+            if(!res.ok) throw new Error("Cloudinary Error");
+            return (await res.json()).secure_url;
+        }
+
+        window.handleFileUpload = async (e) => {
+            const file = e.target.files[0]; 
+            if(!file) return;
+
+            // 2MB LIMIT CHECK
+            if(file.size > MAX_FILE_SIZE) {
+                alert("File 2MB se bari hai! Choti file select karein.");
+                e.target.value = "";
+                return;
+            }
+
+            document.getElementById('upload-loader').style.display = 'flex';
+            try {
+                const url = await uploadCloud(file);
+                const type = file.type.startsWith('video') ? 'video' : 'image';
+                await addDoc(collection(dbChat, "chats", chatId, "messages"), { mediaUrl: url, mediaType: type, senderId: currentUser.uid, createdAt: serverTimestamp(), status: 'sent' });
+                updateRoom(type === 'video' ? "🎥 Video" : "📷 Photo");
+            } catch(e) { alert("Upload failed"); }
+            document.getElementById('upload-loader').style.display = 'none';
+            e.target.value = "";
+        };
+
+        window.toggleRecording = async () => {
+            if (!isRecording) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    mediaRecorder = new MediaRecorder(stream); audioChunks = [];
+                    mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+                    mediaRecorder.onstop = async () => {
+                        const blob = new Blob(audioChunks, { type: 'audio/webm' });
+                        if(blob.size > MAX_FILE_SIZE) { alert("Voice message 2MB limit se bar gaya!"); return; }
+                        
+                        document.getElementById('upload-loader').style.display = 'flex';
+                        const url = await uploadCloud(blob);
+                        await addDoc(collection(dbChat, "chats", chatId, "messages"), { mediaUrl: url, mediaType: 'audio', senderId: currentUser.uid, createdAt: serverTimestamp(), status: 'sent' });
+                        updateRoom("🎤 Voice Message");
+                        document.getElementById('upload-loader').style.display = 'none';
+                    };
+                    mediaRecorder.start(); isRecording = true;
+                    document.getElementById('mic-btn').classList.add('recording');
+                } catch(e) { alert("Microphone access denied."); }
+            } else {
+                mediaRecorder.stop(); isRecording = false;
+                document.getElementById('mic-btn').classList.remove('recording');
+            }
+        };
+
+        window.openViewer = (url, type) => {
+            const box = document.getElementById('viewer-content-box');
+            box.innerHTML = `<img src="${url}" class="viewer-content">`;
+            document.getElementById('media-viewer').style.display = 'flex';
+        };
+
+        window.closeViewer = () => document.getElementById('media-viewer').style.display = 'none';
+    </script>
+</body>
+</html>

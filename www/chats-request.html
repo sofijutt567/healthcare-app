@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages | Near Jobs</title>
+    <style>
+        :root {
+            --primary-blue: #0a66c2;
+            --hover-blue: #004182;
+            --bg-white: #ffffff;
+            --bg-body: #f3f2ef;
+            --text-main: #000000e6;
+            --text-secondary: #00000099;
+            --border-color: #e0dfdc;
+            --notif-red: #e11d48;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        body { background-color: var(--bg-white); color: var(--text-main); padding-top: 75px; padding-bottom: 80px; min-height: 100vh; overflow-x: hidden; }
+
+        /* --- Header --- */
+        header { 
+            background-color: var(--bg-white); padding: 0 15px; display: flex; 
+            align-items: center; position: fixed; top: 0; left:0; width: 100%; height: 70px; 
+            z-index: 1000; border-bottom: 1px solid var(--border-color); box-shadow: 0 1px 3px rgba(0,0,0,0.05); 
+        }
+        .header-left { display: flex; align-items: center; gap: 10px; }
+        .back-btn { background: none; border: none; cursor: pointer; display: flex; align-items: center; color: var(--text-secondary); transition: 0.2s; padding: 5px;}
+        .back-btn:hover { color: var(--primary-blue); }
+        .back-btn svg { width: 28px; height: 28px; fill: currentColor; }
+        .header-title { font-size: 20px; font-weight: 800; color: var(--text-main); margin-left: 5px;}
+
+        /* --- Main Chat List --- */
+        main { max-width: 600px; width: 100%; margin: 0 auto; }
+        
+        .chat-list { display: flex; flex-direction: column; }
+        
+        .chat-item { display: flex; align-items: center; padding: 15px 20px; border-bottom: 1px solid #f1f1f1; cursor: pointer; transition: 0.2s; background: var(--bg-white); position: relative;}
+        .chat-item:hover { background-color: #f8fafc; }
+        
+        .chat-avatar { width: 55px; height: 55px; border-radius: 50%; object-fit: cover; background: #e2e8f0; border: 1px solid var(--border-color); margin-right: 15px; flex-shrink: 0;}
+        
+        .chat-info { flex: 1; overflow: hidden; display: flex; flex-direction: column; justify-content: center;}
+        
+        .chat-header-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+        .chat-name { font-size: 16px; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .chat-time { font-size: 11px; color: var(--text-secondary); font-weight: 600; flex-shrink: 0; margin-left: 10px;}
+        
+        .chat-preview-row { display: flex; justify-content: space-between; align-items: center; }
+        .chat-preview { font-size: 14px; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; }
+        
+        /* Unread Dot */
+        .unread-dot { width: 10px; height: 10px; background-color: var(--primary-blue); border-radius: 50%; margin-left: 10px; flex-shrink: 0; display: none;}
+        .chat-item.unread .chat-name { color: var(--primary-blue); }
+        .chat-item.unread .chat-preview { color: var(--text-main); font-weight: 600; }
+        .chat-item.unread .unread-dot { display: block; }
+
+        /* Loaders & Empty States */
+        .loader-wrapper { display: flex; justify-content: center; align-items: center; height: 50vh; flex-direction: column; gap: 15px; }
+        .spinner { width: 40px; height: 40px; border: 4px solid #e0dfdc; border-top: 4px solid var(--primary-blue); border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .empty-state { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+        .empty-state svg { width: 70px; height: 70px; fill: #cbd5e1; margin-bottom: 15px; }
+        .empty-state h3 { color: var(--text-main); font-size: 18px; margin-bottom: 8px;}
+        .empty-state p { font-size: 14px; line-height: 1.5; }
+
+        .hidden { display: none !important; }
+
+        /* --- Bottom Nav --- */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--bg-white); display: flex; justify-content: space-around; padding: 8px 0 10px; border-top: 1px solid var(--border-color); z-index: 1000; }
+        .nav-link { position: relative; text-decoration: none; color: var(--text-secondary); display: flex; flex-direction: column; align-items: center; flex: 1; border: none; background: none; cursor: pointer; }
+        .nav-link.active { color: var(--primary-blue); }
+        .nav-link svg { width: 24px; height: 24px; fill: currentColor; }
+        .nav-link span { font-size: 10px; font-weight: 600; margin-top: 3px;}
+        .chat-badge { position: absolute; top: -2px; right: calc(50% - 18px); background-color: var(--notif-red); color: white; font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 10px; border: 2px solid var(--bg-white); display: none; pointer-events: none;}
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <button class="back-btn" onclick="location.href='index.html'">
+                <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"></path></svg>
+            </button>
+            <div class="header-title">Messages</div>
+        </div>
+    </header>
+
+    <main>
+        <div id="loader" class="loader-wrapper">
+            <div class="spinner"></div>
+            <div style="color: var(--text-secondary); font-weight: 600; font-size: 14px;">Loading chats...</div>
+        </div>
+
+        <div id="empty-state" class="empty-state hidden">
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12zM7 9h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/></svg>
+            <h3>No Messages Yet</h3>
+            <p>Your chat requests and active conversations with healthcare professionals will appear here.</p>
+        </div>
+
+        <div id="chat-list" class="chat-list hidden">
+            </div>
+    </main>
+
+    <div class="bottom-nav">
+        <button class="nav-link" onclick="location.href='index.html'"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg><span>Home</span></button>
+        <button class="nav-link" onclick="location.href='my-posts.html'"><svg viewBox="0 0 24 24"><path d="M19 5v14H5V5h14m0-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM14 17H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg><span>My Posts</span></button>
+        <button class="nav-link" onclick="location.href='employer.html'"><svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg><span>Post</span></button>
+        <button class="nav-link active" onclick="location.href='chats.html'">
+            <div id="chat-badge" class="chat-badge">0</div>
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
+            <span>Chats</span>
+        </button>
+        <button class="nav-link" onclick="location.href='profile.html'"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span>Profile</span></button>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        // REMOVED orderBy FROM IMPORT TO AVOID INDEX ERROR
+        import { getFirestore, doc, getDoc, collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // ==========================================
+        // APP 1: MAIN APP (Users Profile Database)
+        // ==========================================
+        const mainConfig = { apiKey: "AIzaSyD4Cfni7D2Kk_t6qeZ4jcWesIabnSM15mk", authDomain: "jobs-45cc9.firebaseapp.com", projectId: "jobs-45cc9", storageBucket: "jobs-45cc9.firebasestorage.app", messagingSenderId: "21065686301", appId: "1:21065686301:web:f461ea1b8aabe2fa5895f4" };
+        const mainApp = initializeApp(mainConfig);
+        const auth = getAuth(mainApp);
+        const dbMain = getFirestore(mainApp);
+
+        // ==========================================
+        // APP 2: CHAT APP (Messages Database)
+        // ==========================================
+        const chatConfig = { apiKey: "AIzaSyASgMlWAUfFFOl-pApiUEB__XAHzlo-9iI", authDomain: "chat-jobs.firebaseapp.com", projectId: "chat-jobs", storageBucket: "chat-jobs.firebasestorage.app", messagingSenderId: "677491029418", appId: "1:677491029418:web:06a2522de5a4fc7d4467d3" };
+        const chatApp = initializeApp(chatConfig, "ChatApp");
+        const dbChat = getFirestore(chatApp);
+
+        let currentUser = null;
+
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                sessionStorage.setItem('next', 'chats.html');
+                location.href = 'login.html';
+                return;
+            }
+            currentUser = user;
+            loadChatRooms();
+        });
+
+        function formatTime(timestamp) {
+            if (!timestamp) return "";
+            const date = timestamp.toDate();
+            const today = new Date();
+            if(date.toDateString() === today.toDateString()) {
+                return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            } else {
+                return date.toLocaleDateString([], { month: 'short', day: 'numeric' });
+            }
+        }
+
+        function loadChatRooms() {
+            // FIX: Removed orderBy() from query so Firebase DOES NOT ask for an Index.
+            const q = query(collection(dbChat, "chatRooms"), where("participants", "array-contains", currentUser.uid));
+            
+            onSnapshot(q, async (snapshot) => {
+                document.getElementById('loader').classList.add('hidden');
+                
+                let unreadCount = 0;
+                const listContainer = document.getElementById('chat-list');
+                
+                if (snapshot.empty) {
+                    document.getElementById('empty-state').classList.remove('hidden');
+                    listContainer.classList.add('hidden');
+                    updateBadge(0);
+                    return;
+                }
+
+                document.getElementById('empty-state').classList.add('hidden');
+                listContainer.classList.remove('hidden');
+                listContainer.innerHTML = ""; // Clear list
+
+                // Extract all docs into an array so we can sort them locally
+                let roomsArray = [];
+                snapshot.forEach(doc => roomsArray.push({ id: doc.id, ...doc.data() }));
+                
+                // LOCAL JAVASCRIPT SORTING (Newest message at the top)
+                roomsArray.sort((a, b) => {
+                    const timeA = a.updatedAt ? a.updatedAt.toMillis() : 0;
+                    const timeB = b.updatedAt ? b.updatedAt.toMillis() : 0;
+                    return timeB - timeA; // Descending order
+                });
+
+                for (let roomData of roomsArray) {
+                    // Find the TARGET user's UID (the other person)
+                    const targetUid = roomData.participants.find(uid => uid !== currentUser.uid);
+                    
+                    if(targetUid) {
+                        // Check if it's unread
+                        const isUnread = roomData.lastSenderId && roomData.lastSenderId !== currentUser.uid;
+                        if(isUnread) unreadCount++;
+
+                        // Fetch the target user's profile from the Main DB
+                        const userSnap = await getDoc(doc(dbMain, "users", targetUid));
+                        let name = "Healthcare Professional";
+                        let pic = "https://via.placeholder.com/60";
+                        
+                        if(userSnap.exists()) {
+                            const u = userSnap.data();
+                            name = u.facilityName || u.fullName || name;
+                            pic = u.profilePicUrl || `https://ui-avatars.com/api/?name=${name}`;
+                        }
+
+                        let previewText = roomData.lastMessage || "📷 Media Message";
+                        if(!isUnread && roomData.lastSenderId) {
+                            previewText = "You: " + previewText;
+                        }
+
+                        const timeStr = formatTime(roomData.updatedAt);
+
+                        // Build UI Item
+                        const item = document.createElement('div');
+                        item.className = `chat-item ${isUnread ? 'unread' : ''}`;
+                        item.onclick = () => location.href = `chat.html?uid=${targetUid}`;
+                        item.innerHTML = `
+                            <img src="${pic}" class="chat-avatar" onerror="this.src='https://via.placeholder.com/60'">
+                            <div class="chat-info">
+                                <div class="chat-header-row">
+                                    <div class="chat-name">${name}</div>
+                                    <div class="chat-time">${timeStr}</div>
+                                </div>
+                                <div class="chat-preview-row">
+                                    <div class="chat-preview">${previewText}</div>
+                                    <div class="unread-dot"></div>
+                                </div>
+                            </div>
+                        `;
+                        listContainer.appendChild(item);
+                    }
+                }
+
+                updateBadge(unreadCount);
+                
+            }, (error) => {
+                console.error("Error syncing chats:", error);
+                document.getElementById('loader').classList.add('hidden');
+                document.getElementById('empty-state').innerHTML = `<h3 style="color:var(--notif-red);">Connection Error</h3><p>Could not load chats. Please refresh.</p>`;
+                document.getElementById('empty-state').classList.remove('hidden');
+            });
+        }
+
+        function updateBadge(count) {
+            const badge = document.getElementById('chat-badge');
+            if (count > 0) {
+                badge.innerText = count > 9 ? "9+" : count;
+                badge.style.display = 'block';
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
