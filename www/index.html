@@ -2,154 +2,163 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
 
-    <title>Near Jobs | Healthcare Network</title>
+    <title>HealthCare Network</title>
     <style>
-    :root { 
-    --primary-blue: #0a66c2; 
-    --hover-blue: #004182; 
-    --bg-white: #ffffff; 
-    --bg-body: #f3f2ef; 
-    --text-main: #191919; 
-    --text-secondary: #666666; 
-    --border-color: #e0dfdc; 
-    --notif-red: #e11d48; 
-}
+        :root { 
+            --primary-blue: #0a66c2; 
+            --hover-blue: #004182; 
+            --bg-white: #ffffff; 
+            --bg-body: #f3f2ef; 
+            --text-main: #191919; 
+            --text-secondary: #666666; 
+            --border-color: #e0dfdc; 
+            --notif-red: #e11d48; 
+        }
 
-/* --- Global Reset & Keyboard Fix --- */
-* { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, system-ui, sans-serif; }
+        /* --- Global Reset & Keyboard Fix (100dvh is magic here) --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, system-ui, sans-serif; }
 
-html, body { 
-    height: 100%; width: 100%; 
-    overflow: hidden; /* Screen jump nahi karegi */
-    background-color: var(--bg-body);
-}
+        html, body { 
+            height: 100dvh; /* Dynamic Viewport Height: Adapts to keyboard automatically */
+            width: 100%; 
+            overflow: hidden; 
+            background-color: var(--bg-body);
+        }
 
-body { display: flex; flex-direction: column; }
+        body { display: flex; flex-direction: column; }
 
-/* --- Header: Clean & No Top Gap --- */
-header { 
-    background-color: var(--bg-white); 
-    padding: env(safe-area-inset-top, 0px) 15px 0 15px; 
-    display: flex; justify-content: space-between; align-items: center; 
-    position: fixed; top: 0; left: 0; width: 100%; 
-    height: calc(65px + env(safe-area-inset-top, 0px)); 
-    z-index: 1000; border-bottom: 1px solid var(--border-color); 
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05); 
-}
+        /* --- Header: Fixed Size --- */
+        header { 
+            flex-shrink: 0; 
+            background-color: var(--bg-white); 
+            padding: env(safe-area-inset-top, 0px) 15px 0 15px; 
+            display: flex; justify-content: space-between; align-items: center; 
+            position: relative; width: 100%; 
+            height: calc(65px + env(safe-area-inset-top, 0px)); 
+            z-index: 1000; border-bottom: 1px solid var(--border-color); 
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05); 
+        }
 
-.logo-img { height: 36px !important; width: auto; object-fit: contain; }
-.header-profile { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border-color); object-fit: cover; }
+        .logo-img { height: 36px !important; width: auto; object-fit: contain; }
+        .header-profile { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border-color); object-fit: cover; }
 
-/* --- Search Bar --- */
-.header-center { flex: 1; display: flex; justify-content: flex-end; align-items: center; padding-left: 10px; }
-.search-wrap { 
-    display: flex; align-items: center; background: #eef3f8; 
-    border-radius: 20px; padding: 0 12px; height: 36px; 
-    width: 100%; max-width: 200px; transition: 0.3s;
-}
-.search-wrap:focus-within { background: #fff; border: 1px solid var(--primary-blue); max-width: 250px; }
-.search-input { border: none; background: transparent; outline: none; width: 100%; font-size: 14px; padding-left: 8px; }
+        /* --- Search Bar --- */
+        .header-center { flex: 1; display: flex; justify-content: flex-end; align-items: center; padding-left: 10px; }
+        .search-wrap { 
+            display: flex; align-items: center; background: #eef3f8; 
+            border-radius: 20px; padding: 0 12px; height: 36px; 
+            width: 100%; max-width: 200px; transition: 0.3s;
+        }
+        .search-wrap:focus-within { background: #fff; border: 1px solid var(--primary-blue); max-width: 250px; }
+        .search-input { border: none; background: transparent; outline: none; width: 100%; font-size: 14px; padding-left: 8px; }
 
-/* --- Main Feed Area --- */
-main { 
-    flex: 1; overflow-y: auto; width: 100%; max-width: 580px; margin: 0 auto; 
-    padding: calc(75px + env(safe-area-inset-top, 0px)) 12px 90px 12px; 
-    -webkit-overflow-scrolling: touch;
-}
+        /* --- Main Feed Area --- */
+        main { 
+            flex: 1; 
+            overflow-y: auto; 
+            width: 100%; 
+            max-width: 580px; 
+            margin: 0 auto; 
+            padding: 12px 12px 20px 12px; 
+            -webkit-overflow-scrolling: touch;
+        }
 
-/* --- Post Cards (LinkedIn Style) --- */
-.post-card { 
-    background: var(--bg-white); border: 1px solid var(--border-color); 
-    border-radius: 12px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.08); 
-    overflow: hidden; 
-}
+        /* --- Bottom Nav --- */
+        .bottom-nav { 
+            flex-shrink: 0; 
+            background: var(--bg-white); 
+            display: flex; justify-content: space-around; 
+            padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px)); 
+            border-top: 1px solid var(--border-color); position: relative; z-index: 1000;
+        }
+        
+        .nav-link { 
+            text-decoration: none; color: var(--text-secondary); 
+            display: flex; flex-direction: column; align-items: center; 
+            flex: 1; font-size: 10px; font-weight: 600; cursor: pointer; background: none; border: none;
+        }
+        .nav-link.active { color: var(--primary-blue); }
+        .nav-link svg { width: 24px; height: 24px; margin-bottom: 3px; fill: currentColor; }
+        .chat-badge { 
+            position: absolute; top: -5px; right: 25%; background: var(--notif-red); 
+            color: white; font-size: 9px; padding: 2px 5px; border-radius: 10px; 
+            border: 2px solid #fff; font-weight: 800; display: none;
+        }
 
-.post-header { display: flex; padding: 12px 15px; align-items: center; }
-.post-avatar { width: 45px; height: 45px; border-radius: 50%; margin-right: 12px; border: 1px solid #eee; }
-.user-name { font-size: 15px; font-weight: 700; color: var(--text-main); }
-.post-loc-info { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+        /* KEYBOARD TRIGGER: Hide Nav */
+        @media (max-height: 550px) {
+            .bottom-nav { display: none !important; }
+            main { padding-bottom: 50px; }
+        }
 
-.post-content { padding: 5px 15px 12px; }
-.post-title { font-size: 17px; font-weight: 700; color: var(--primary-blue); margin-bottom: 5px; }
-.post-desc { font-size: 14.5px; line-height: 1.5; color: #333; }
+        /* --- Post Cards --- */
+        .post-card { 
+            background: var(--bg-white); border: 1px solid var(--border-color); 
+            border-radius: 12px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.08); 
+            overflow: hidden; 
+        }
 
-/* --- Collage System (Automatic Photos Layout) --- */
-.collage-box { display: grid; gap: 2px; background: #eee; margin-top: 5px; }
-.grid-1 img { width: 100%; height: auto; max-height: 400px; object-fit: cover; }
-.grid-2 { grid-template-columns: 1fr 1fr; }
-.grid-2 img { width: 100%; height: 240px; object-fit: cover; }
-.grid-3 { grid-template-columns: 1fr 1fr; grid-template-rows: 140px 140px; }
-.grid-3 img:first-child { grid-row: span 2; height: 282px; width: 100%; object-fit: cover; }
-.grid-3 img:not(:first-child) { height: 140px; width: 100%; object-fit: cover; }
+        .post-header { display: flex; padding: 12px 15px; align-items: center; }
+        .post-avatar { width: 45px; height: 45px; border-radius: 50%; margin-right: 12px; border: 1px solid #eee; object-fit: cover;}
+        .user-name { font-size: 15px; font-weight: 700; color: var(--text-main); }
+        .post-loc-info { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
 
-/* --- Stats & Interaction Buttons --- */
-.stats-bar { 
-    padding: 10px 15px; display: flex; justify-content: space-between; 
-    font-size: 12px; color: var(--text-secondary); border-bottom: 1px solid #f3f3f3; 
-}
+        .post-content { padding: 5px 15px 12px; }
+        .post-title { font-size: 17px; font-weight: 700; color: var(--primary-blue); margin-bottom: 5px; }
+        .post-desc { font-size: 14.5px; line-height: 1.5; color: #333; }
 
-.post-actions { display: flex; border-bottom: 1px solid #f3f3f3; }
-.action-btn { 
-    flex: 1; background: none; border: none; padding: 12px 0; 
-    display: flex; align-items: center; justify-content: center; 
-    gap: 8px; color: var(--text-secondary); font-size: 13.5px; font-weight: 600; 
-    cursor: pointer; transition: 0.2s;
-}
-.action-btn.liked { color: var(--primary-blue); }
-.action-btn svg { width: 20px; height: 20px; fill: currentColor; }
-.action-btn:active { background-color: #f0f0f0; }
+        /* --- Collage System --- */
+        .collage-box { display: grid; gap: 2px; background: #eee; margin-top: 5px; }
+        .grid-1 img { width: 100%; height: auto; max-height: 400px; object-fit: cover; }
+        .grid-2 { grid-template-columns: 1fr 1fr; }
+        .grid-2 img { width: 100%; height: 240px; object-fit: cover; }
+        .grid-3 { grid-template-columns: 1fr 1fr; grid-template-rows: 140px 140px; }
+        .grid-3 img:first-child { grid-row: span 2; height: 282px; width: 100%; object-fit: cover; }
+        .grid-3 img:not(:first-child) { height: 140px; width: 100%; object-fit: cover; }
 
-/* --- Comments Section --- */
-.comment-section { padding: 15px; background: #fafafa; border-top: 1px solid #eee; display: none; }
-.cmt-list { max-height: 200px; overflow-y: auto; margin-bottom: 10px; }
-.cmt-item { background: #fff; padding: 10px; border-radius: 8px; margin-bottom: 8px; border: 1px solid #eee; }
-.cmt-user { font-weight: 700; font-size: 13px; color: var(--primary-blue); }
-.cmt-txt { font-size: 13.5px; color: #333; margin-top: 2px; }
+        /* --- Interaction Buttons --- */
+        .stats-bar { 
+            padding: 10px 15px; display: flex; justify-content: space-between; 
+            font-size: 12px; color: var(--text-secondary); border-bottom: 1px solid #f3f3f3; 
+        }
 
-.cmt-input-box { display: flex; gap: 8px; align-items: center; }
-.cmt-input { 
-    flex: 1; padding: 10px 15px; border: 1px solid #ddd; 
-    border-radius: 20px; outline: none; font-size: 14px; background: #fff;
-}
-.cmt-btn-send { 
-    background: var(--primary-blue); color: #fff; border: none; 
-    padding: 8px 15px; border-radius: 20px; font-weight: 700; cursor: pointer;
-}
+        .post-actions { display: flex; border-bottom: 1px solid #f3f3f3; }
+        .action-btn { 
+            flex: 1; background: none; border: none; padding: 12px 0; 
+            display: flex; align-items: center; justify-content: center; 
+            gap: 8px; color: var(--text-secondary); font-size: 13.5px; font-weight: 600; 
+            cursor: pointer; transition: 0.2s;
+        }
+        .action-btn.liked { color: var(--primary-blue); }
+        .action-btn svg { width: 20px; height: 20px; fill: currentColor; }
+        .action-btn:active { background-color: #f0f0f0; }
 
-/* --- Bottom Navigation --- */
-.bottom-nav { 
-    position: fixed; bottom: 0; left: 0; width: 100%; 
-    background: var(--bg-white); display: flex; justify-content: space-around; 
-    padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px)); 
-    border-top: 1px solid var(--border-color); z-index: 1000; 
-}
-.nav-link { 
-    text-decoration: none; color: var(--text-secondary); 
-    display: flex; flex-direction: column; align-items: center; 
-    flex: 1; font-size: 10px; font-weight: 600; cursor: pointer;
-}
-.nav-link.active { color: var(--primary-blue); }
-.nav-link svg { width: 24px; height: 24px; margin-bottom: 3px; fill: currentColor; }
-.chat-badge { 
-    position: absolute; top: -5px; right: 25%; background: var(--notif-red); 
-    color: white; font-size: 9px; padding: 2px 5px; border-radius: 10px; 
-    border: 2px solid #fff; font-weight: 800;
-}
+        /* --- Comments Section --- */
+        .comment-section { padding: 15px; background: #fafafa; border-top: 1px solid #eee; display: none; }
+        .cmt-list { max-height: 200px; overflow-y: auto; margin-bottom: 10px; }
+        .cmt-item { background: #fff; padding: 10px; border-radius: 8px; margin-bottom: 8px; border: 1px solid #eee; position: relative;}
+        .cmt-user { font-weight: 700; font-size: 13px; color: var(--primary-blue); }
+        .cmt-txt { font-size: 13.5px; color: #333; margin-top: 2px; word-break: break-word;}
+        .cmt-ctrl { position: absolute; top: 8px; right: 8px; display: flex; gap: 10px; }
+        .cmt-btn { background: none; border: none; font-size: 10px; cursor: pointer; font-weight: 700; color: var(--text-secondary); }
 
-/* --- KEYBOARD HIDE FIX --- */
-@media (max-height: 550px) {
-    .bottom-nav { display: none !important; }
-    main { padding-bottom: 20px; }
-}
+        .cmt-input-box { display: flex; gap: 8px; align-items: center; }
+        .cmt-input { 
+            flex: 1; padding: 10px 15px; border: 1px solid #ddd; 
+            border-radius: 20px; outline: none; font-size: 14px; background: #fff;
+        }
+        .cmt-btn-send { 
+            background: var(--primary-blue); color: #fff; border: none; 
+            padding: 8px 15px; border-radius: 20px; font-weight: 700; cursor: pointer;
+        }
 
-/* Spinner */
-.loader-box { text-align: center; padding: 40px; }
-.spinner { width: 30px; height: 30px; border: 3px solid #f3f3f3; border-top: 3px solid var(--primary-blue); border-radius: 50%; animation: spin 1s linear infinite; display: inline-block; }
-@keyframes spin { 100% { transform: rotate(360deg); } }
-.hidden { display: none !important; }
-
+        /* Spinner */
+        .loader-box { text-align: center; padding: 40px; }
+        .spinner { width: 30px; height: 30px; border: 3px solid #f3f3f3; border-top: 3px solid var(--primary-blue); border-radius: 50%; animation: spin 1s linear infinite; display: inline-block; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
@@ -167,7 +176,7 @@ main {
         <div class="header-right"><img id="head-pic" class="header-profile" onclick="guardNav('profile.html')" src="https://ui-avatars.com/api/?name=Guest"></div>
     </header>
 
-    <main>
+    <main id="main-content">
         <div id="feed"></div>
         <div id="loading" class="loader-box"><div class="spinner"></div></div>
         <div id="no-res" class="hidden" style="text-align:center; padding:50px; color:var(--text-secondary);">No results found. Try searching something else.</div>
@@ -208,21 +217,52 @@ main {
 
         let currentUser = null, postsArr = [], userCity = "";
 
-        // --- BACKGROUND LOCATION TRACKING ---
-        if (navigator.geolocation) {
-            navigator.geolocation.getCurrentPosition(async (pos) => {
-                try {
-                    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${pos.coords.latitude}&lon=${pos.coords.longitude}`);
-                    const data = await res.json();
-                    userCity = data.address.city || data.address.town || "";
-                    loadPosts(); 
-                } catch(e) {}
-            });
+        // --- BACKGROUND NATIVE LOCATION TRACKING ---
+        async function fetchUserLocation() {
+            try {
+                // If Capacitor plugin is available, use native permission flow
+                if (window.Capacitor && window.Capacitor.Plugins.Geolocation) {
+                    const perm = await window.Capacitor.Plugins.Geolocation.requestPermissions();
+                    if (perm.location === 'granted') {
+                        const pos = await window.Capacitor.Plugins.Geolocation.getCurrentPosition();
+                        getCityName(pos.coords.latitude, pos.coords.longitude);
+                        return;
+                    }
+                } 
+                // Fallback to web HTML5 Geolocation
+                if (navigator.geolocation) {
+                    navigator.geolocation.getCurrentPosition((pos) => {
+                        getCityName(pos.coords.latitude, pos.coords.longitude);
+                    }, (err) => {
+                        console.log("Location access denied or failed.", err);
+                        loadPosts(); // Load normally if denied
+                    });
+                } else {
+                    loadPosts();
+                }
+            } catch (e) {
+                console.log(e);
+                loadPosts(); // Make sure to load even if it crashes
+            }
         }
 
+        async function getCityName(lat, lon) {
+            try {
+                const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`);
+                const data = await res.json();
+                userCity = data.address.city || data.address.town || data.address.county || "";
+                loadPosts(); // Load posts after finding city
+            } catch(e) {
+                loadPosts();
+            }
+        }
+
+        // --- AUTH STATE OBSERVER ---
         onAuthStateChanged(auth, (user) => {
             currentUser = user;
-            loadPosts();
+            // Initiate location fetch on load, which then loads posts
+            fetchUserLocation();
+
             if(user) {
                 getDoc(doc(db, "users", user.uid)).then(s => {
                     if(s.exists()) document.getElementById('head-pic').src = s.data().profilePicUrl || `https://ui-avatars.com/api/?name=${s.data().fullName}`;
@@ -237,8 +277,15 @@ main {
             postsArr = [];
             snap.forEach(d => postsArr.push({id: d.id, ...d.data()}));
             
-            // Prioritize User City
-            if(userCity) postsArr.sort((a,b) => (b.location?.includes(userCity)) - (a.location?.includes(userCity)));
+            // Prioritize User City (Posts near user show first)
+            if(userCity) {
+                const cityLower = userCity.toLowerCase();
+                postsArr.sort((a,b) => {
+                    let aMatch = (a.location && a.location.toLowerCase().includes(cityLower)) ? 1 : 0;
+                    let bMatch = (b.location && b.location.toLowerCase().includes(cityLower)) ? 1 : 0;
+                    return bMatch - aMatch;
+                });
+            }
             
             renderFeed(postsArr);
             document.getElementById('loading').classList.add('hidden');
@@ -256,17 +303,17 @@ main {
                 card.className = 'post-card';
                 card.innerHTML = `
                     <div class="post-header" onclick="location.href='wid.html?uid=${p.posterId}'">
-                        <img src="${p.posterPic || 'https://via.placeholder.com/50'}" class="post-avatar">
+                        <img src="${p.posterPic || 'https://ui-avatars.com/api/?name=' + (p.posterName || 'U')}" class="post-avatar">
                         <div>
                             <div class="user-name">${p.posterName}</div>
-                            <div class="post-loc-info">${p.location} • ${p.category}</div>
+                            <div class="post-loc-info">${p.location || 'Unknown'} • ${p.category || 'General'}</div>
                         </div>
                     </div>
                     <div class="post-content" onclick="location.href='posts.html?id=${p.id}'">
                         <div class="post-title">${p.title}</div>
                         <div class="post-desc">${p.desc}</div>
                     </div>
-                    ${p.media ? renderCollage(p.media) : ''}
+                    ${p.media && p.media.length > 0 ? renderCollage(p.media) : ''}
                     <div class="stats-bar">
                         <span id="l-count-${p.id}">${(p.likes || []).length} Likes</span>
                         <span id="c-count-${p.id}">${p.commentsCount || 0} Comments</span>
@@ -278,14 +325,14 @@ main {
                         <button class="action-btn" onclick="toggleLocalCmts('${p.id}')">
                             <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Comment
                         </button>
-                        <button class="action-btn" onclick="shareNative('${p.id}')">
+                        <button class="action-btn" onclick="shareNative('${p.id}', '${p.title}')">
                             <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"/></svg> Share
                         </button>
                     </div>
                     <div class="comment-section" id="cmt-box-${p.id}">
                         <div class="cmt-list" id="cmt-list-${p.id}"></div>
                         <div class="cmt-input-box">
-                            <input type="text" class="cmt-input" id="cmt-in-${p.id}" placeholder="Write a comment...">
+                            <input type="text" class="cmt-input" id="cmt-in-${p.id}" placeholder="Write a comment..." onfocus="scrollToCmt('${p.id}')">
                             <button class="cmt-btn-send" onclick="sendLocalCmt('${p.id}')">Post</button>
                         </div>
                     </div>
@@ -301,7 +348,14 @@ main {
             return h + `</div>`;
         }
 
-        // --- HIGH LEVEL SEARCH (SCAN ALL RELEVANT FIELDS) ---
+        // Keyboard ke aane par thora sa scroll kar dena taake comment box chup na jaye
+        window.scrollToCmt = (pid) => {
+            setTimeout(() => {
+                document.getElementById(`cmt-box-${pid}`).scrollIntoView({behavior: "smooth", block: "center"});
+            }, 300);
+        };
+
+        // --- HIGH LEVEL SEARCH ---
         window.highLevelSearch = () => {
             const q = document.getElementById('search-in').value.toLowerCase();
             const res = postsArr.filter(p => 
@@ -314,7 +368,7 @@ main {
             renderFeed(res);
         };
 
-        // --- INLINE COMMENTS (REALTIME & FAST) ---
+        // --- INLINE COMMENTS ---
         window.toggleLocalCmts = async (pid) => {
             const box = document.getElementById(`cmt-box-${pid}`);
             box.style.display = box.style.display === 'block' ? 'none' : 'block';
@@ -369,16 +423,36 @@ main {
             await updateDoc(doc(db, "posts", pid), { likes: isL ? arrayRemove(currentUser.uid) : arrayUnion(currentUser.uid) });
         };
 
-        window.shareNative = (id) => navigator.share({ url: window.location.origin + "/posts.html?id=" + id });
+        // --- NATIVE SHARE SUPPORT ---
+        window.shareNative = async (id, title) => {
+            const shareUrl = window.location.origin + "/posts.html?id=" + id;
+            try {
+                // Check if Capacitor Share Plugin is available (Best for APK)
+                if (window.Capacitor && window.Capacitor.Plugins.Share) {
+                    await window.Capacitor.Plugins.Share.share({
+                        title: title || 'HealthCare Hub Post',
+                        text: 'Check out this post on HealthCare Hub:',
+                        url: shareUrl,
+                        dialogTitle: 'Share this post'
+                    });
+                } 
+                // Fallback to Native Web Share API
+                else if (navigator.share) {
+                    await navigator.share({
+                        title: title || 'HealthCare Hub Post',
+                        url: shareUrl
+                    });
+                } 
+                // If nothing works, just copy to clipboard
+                else {
+                    navigator.clipboard.writeText(shareUrl);
+                    alert("Link copied to clipboard: " + shareUrl);
+                }
+            } catch (err) {
+                console.log("Error sharing:", err);
+            }
+        };
 
         function listenToChatBadge() {
             onSnapshot(query(collection(dbChat, "chatRooms"), where("participants", "array-contains", currentUser.uid)), (snap) => {
-                let c = 0; snap.forEach(d => { if(d.data().lastSenderId !== currentUser.uid && !d.data().readBy?.includes(currentUser.uid)) c++; });
-                const b = document.getElementById('chat-badge'); b.innerText = c; b.style.display = c > 0 ? 'block' : 'none';
-            });
-        }
-
-        window.guardNav = (u) => currentUser ? location.href=u : location.href='login.html';
-    </script>
-</body>
-</html>
+                let c = 0
