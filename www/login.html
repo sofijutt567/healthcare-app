@@ -2,114 +2,148 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
     <title>HealthCare Hub | Portal</title>
     <style>
-        :root { --primary: #0a66c2; --primary-hover: #004182; --bg-page: #f3f2ef; --text-main: #191919; --text-grey: #666666; --white: #ffffff; --border: #dadce0; --error: #df1111; }
+        :root { 
+            --primary: #0a66c2; 
+            --primary-hover: #004182; 
+            --bg-page: #f3f2ef; 
+            --text-main: #191919; 
+            --text-grey: #666666; 
+            --white: #ffffff; 
+            --border: #dadce0; 
+            --error: #df1111; 
+            --success: #057642;
+        }
         
-        /* Keyboard Squish Fix */
-        html, body { height: 100%; }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        /* Full Screen & Keyboard Fix */
+        html, body { 
+            height: 100%; width: 100%; margin: 0; padding: 0; 
+            background-color: var(--bg-page); overflow: hidden; 
+        }
+        * { box-sizing: border-box; font-family: -apple-system, system-ui, sans-serif; }
         
-        body { background-color: var(--bg-page); color: var(--text-main); display: flex; justify-content: center; align-items: center; padding: env(safe-area-inset-top, 15px) 15px env(safe-area-inset-bottom, 15px); }
+        .main-wrapper {
+            height: 100%; width: 100%; display: flex; 
+            justify-content: center; align-items: flex-start; 
+            overflow-y: auto; padding: env(safe-area-inset-top, 20px) 15px;
+        }
         
-        .card { background: var(--white); width: 100%; max-width: 420px; padding: 30px 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; max-height: 95vh; overflow-y: auto; }
+        .card { 
+            background: var(--white); width: 100%; max-width: 400px; 
+            padding: 30px 25px; border-radius: 12px; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08); 
+            margin: 20px 0; flex-shrink: 0;
+        }
         
-        .logo-container { margin-bottom: 15px; }
-        .auth-logo { max-height: 45px; width: auto; }
-        h1 { font-size: 22px; font-weight: 700; margin-bottom: 5px; }
-        p.tagline { font-size: 14px; color: var(--text-grey); margin-bottom: 20px; }
+        .logo-container { margin-bottom: 10px; text-align: center; }
+        .auth-logo { max-height: 40px; }
+        h1 { font-size: 24px; font-weight: 700; color: var(--text-main); margin-bottom: 8px; text-align: center; }
+        .tagline { font-size: 14px; color: var(--text-grey); margin-bottom: 25px; text-align: center; }
 
-        /* Google Button Fix */
-        .btn-google { width: 100%; padding: 12px; background: var(--white); color: var(--text-main); border: 1px solid var(--border); border-radius: 25px; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 20px; transition: 0.2s; }
-        .btn-google:hover { background: #f8f9fa; }
-        .btn-google svg { width: 22px; height: 22px; }
+        /* Professional Buttons */
+        .btn-google { 
+            width: 100%; padding: 12px; background: var(--white); 
+            border: 1px solid var(--border); border-radius: 25px; 
+            font-size: 15px; font-weight: 600; cursor: pointer; 
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            margin-bottom: 20px; transition: 0.2s;
+        }
+        .btn-google:active { background: #f0f0f0; }
+        .btn-google svg { width: 20px; height: 20px; }
 
-        .divider { display: flex; align-items: center; margin-bottom: 20px; color: #8e8e8e; font-size: 12px; }
+        .divider { display: flex; align-items: center; margin: 20px 0; color: #8e8e8e; font-size: 12px; }
         .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: #e0e0e0; }
         .divider span { padding: 0 10px; }
 
         .form-group { text-align: left; margin-bottom: 15px; }
-        label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: var(--text-main); }
-        input, select { width: 100%; padding: 12px; font-size: 14.5px; border: 1px solid var(--border); border-radius: 8px; outline: none; background: #fafafa; transition: 0.2s; }
-        input:focus, select:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 2px rgba(10, 102, 194, 0.2); }
+        label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--text-main); }
+        input { 
+            width: 100%; padding: 12px; font-size: 15px; 
+            border: 1px solid var(--border); border-radius: 8px; 
+            background: #fafafa; outline: none;
+        }
+        input:focus { border-color: var(--primary); background: #fff; }
+        
+        .btn-main { 
+            width: 100%; padding: 14px; background: var(--primary); 
+            color: white; border: none; border-radius: 25px; 
+            font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 10px;
+        }
 
-        .btn-main { width: 100%; padding: 14px; background: var(--primary); color: white; border: none; border-radius: 25px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 10px; transition: 0.2s; }
-        .btn-main:hover { background: var(--primary-hover); }
-
-        .toggle-text { margin-top: 20px; font-size: 14px; color: var(--text-grey); }
-        .toggle-text span { color: var(--primary); font-weight: 700; cursor: pointer; }
-
-        /* Role Selection Cards */
-        .role-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
-        .role-card { border: 2px solid var(--border); border-radius: 10px; padding: 15px 10px; cursor: pointer; transition: 0.2s; background: #fafafa; }
+        /* Role Cards */
+        .role-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+        .role-card { 
+            border: 2px solid var(--border); border-radius: 10px; 
+            padding: 15px; cursor: pointer; text-align: center; background: #fafafa;
+        }
         .role-card.active { border-color: var(--primary); background: #f0f7ff; }
         .role-card div { font-size: 24px; margin-bottom: 5px; }
-        .role-card span { font-size: 13px; font-weight: 600; color: var(--text-main); display: block; }
+        .role-card span { font-size: 13px; font-weight: 600; }
         
         .hidden { display: none !important; }
+        #msg { color: var(--error); font-size: 13px; margin-top: 10px; text-align: center; }
+        #loc-msg { font-size: 12px; color: var(--success); margin-top: 5px; font-weight: 500; }
 
-        #loader-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--white); z-index: 10000; display: flex; justify-content: center; align-items: center; flex-direction: column; }
-        .spinner { width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid var(--primary); border-radius: 50%; animation: spin 1s linear infinite; }
-        @keyframes spin { 100% { transform: rotate(360deg); } }
+        /* Loader */
+        #loader { position: fixed; top:0; left:0; width:100%; height:100%; background:#fff; z-index:99; display:flex; flex-direction:column; justify-content:center; align-items:center; }
+        .spin { width:30px; height:30px; border:3px solid #f3f3f3; border-top:3px solid var(--primary); border-radius:50%; animation: s 1s linear infinite; }
+        @keyframes s { 100% { transform:rotate(360deg); } }
     </style>
 </head>
 <body>
 
-<div id="loader-overlay"><div class="spinner"></div><p style="margin-top:15px; color:#666;">Connecting...</p></div>
+<div id="loader"><div class="spin"></div><p style="margin-top:10px; font-size:14px;">Please wait...</p></div>
 
-<div class="card" id="auth-ui">
-    <div class="logo-container"><img src="images/logo.png" class="auth-logo" alt="Logo" onerror="this.style.display='none'"></div>
-    <h1 id="form-title">Sign In</h1>
-    <p class="tagline" id="form-desc">Welcome to your professional network</p>
+<div class="main-wrapper">
+    <div class="card" id="auth-ui">
+        <div class="logo-container"><img src="images/logo.png" class="auth-logo" alt="HealthCare Hub"></div>
+        <h1 id="form-title">Sign In</h1>
+        <p class="tagline">Join your professional healthcare community</p>
 
-    <button class="btn-google" id="btn-google">
-        <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-        Continue with Google
-    </button>
+        <button class="btn-google" id="btn-google">
+            <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            Continue with Google
+        </button>
 
-    <div class="divider"><span>OR</span></div>
+        <div class="divider"><span>OR EMAIL</span></div>
 
-    <div class="form-group"><label>Email Address</label><input type="email" id="email" placeholder="name@example.com"></div>
-    <div class="form-group"><label>Password</label><input type="password" id="password" placeholder="At least 6 characters"></div>
-    
-    <button class="btn-main" id="btn-auth">Sign In</button>
-    <p class="toggle-text" id="toggle-box">New to HealthCare Hub? <span id="switch-btn">Join now</span></p>
-    <p id="msg" style="color:var(--error); font-size:13px; margin-top:10px;"></p>
-</div>
+        <div class="form-group"><label>Email</label><input type="email" id="email" placeholder="Email address"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="password" placeholder="Password"></div>
+        
+        <button class="btn-main" id="btn-auth">Sign In</button>
+        <p style="margin-top:20px; font-size:14px; color:#666;" id="toggle-box">New to the app? <span id="switch-btn" style="color:var(--primary); font-weight:700; cursor:pointer;">Join now</span></p>
+        <p id="msg"></p>
+    </div>
 
-<div class="card hidden" id="profile-ui">
-    <h1>Complete Profile</h1>
-    <p class="tagline">Select your role and complete your profile</p>
+    <div class="card hidden" id="profile-ui">
+        <h1>Setup Profile</h1>
+        <p class="tagline">Choose your role to get started</p>
 
-    <label style="display:block; text-align:left; font-size:13px; font-weight:600; margin-bottom:8px;">I am a:</label>
-    <div class="role-cards">
-        <div class="role-card active" id="card-candidate" onclick="selectRole('candidate')">
-            <div>👨‍⚕️</div><span>Candidate / Staff</span>
+        <div class="role-cards">
+            <div class="role-card active" id="card-candidate" onclick="selectRole('candidate')"><div>👨‍⚕️</div><span>Candidate</span></div>
+            <div class="role-card" id="card-employer" onclick="selectRole('employer')"><div>🏥</div><span>Employer</span></div>
         </div>
-        <div class="role-card" id="card-employer" onclick="selectRole('employer')">
-            <div>🏥</div><span>Hospital / Pharmacy</span>
+
+        <div id="form-candidate">
+            <div class="form-group"><label>Your Full Name</label><input id="c-name" placeholder="e.g. Dr. Sufian"></div>
+            <div class="form-group"><label>Professional Degree</label><input id="c-degree" placeholder="e.g. MBBS / Pharmacist"></div>
         </div>
-    </div>
 
-    <div id="form-candidate">
-        <div class="form-group"><label>Full Name</label><input id="c-name" placeholder="Dr. / Mr. / Ms."></div>
-        <div class="form-group"><label>Degree / Profession</label><input id="c-degree" placeholder="e.g. MBBS, Pharmacist, Nurse"></div>
-        <div class="form-group"><label>Experience (Years)</label><input type="number" id="c-exp" placeholder="e.g. 2"></div>
-    </div>
+        <div id="form-employer" class="hidden">
+            <div class="form-group"><label>Hospital / Facility Name</label><input id="e-name" placeholder="e.g. City Hospital"></div>
+            <div class="form-group"><label>Contact Number</label><input type="tel" id="e-contact" placeholder="03XXXXXXXXX"></div>
+        </div>
 
-    <div id="form-employer" class="hidden">
-        <div class="form-group"><label>Facility / Pharmacy Name</label><input id="e-name" placeholder="e.g. HealthCare Center"></div>
-        <div class="form-group"><label>Official Contact No.</label><input type="tel" id="e-contact" placeholder="03XX-XXXXXXX"></div>
-    </div>
+        <div style="display:flex; gap:10px;">
+            <div class="form-group" style="flex:1;"><label>City</label><input type="text" id="loc-city" placeholder="Detecting..."></div>
+            <div class="form-group" style="flex:1;"><label>Country</label><input type="text" id="loc-country" placeholder="..."></div>
+        </div>
+        <p id="loc-msg"></p>
 
-    <div style="display:flex; gap:10px; margin-top:10px;">
-        <div class="form-group" style="flex:1;"><label>City</label><input type="text" id="loc-city" placeholder="Detecting..."></div>
-        <div class="form-group" style="flex:1;"><label>Country</label><input type="text" id="loc-country" placeholder="Detecting..."></div>
+        <button class="btn-main" id="btn-save">Complete Setup</button>
     </div>
-    <p id="loc-msg" style="font-size:11px; color:#16a34a; text-align:left; margin-top:-10px; margin-bottom:15px;"></p>
-
-    <button class="btn-main" id="btn-save">Save & Enter Portal</button>
 </div>
 
 <script type="module">
@@ -125,131 +159,111 @@
     let mode = 'login'; 
     let currentRole = 'candidate';
 
-    // --- GOOGLE NATIVE LOGIN ---
+    // Google Sign In
     document.getElementById('btn-google').onclick = async () => {
         const msg = document.getElementById('msg');
-        msg.innerText = "Opening Google Sign-in...";
+        msg.innerText = "Connecting...";
         try {
             if (window.Capacitor && window.Capacitor.isNativePlatform()) {
                 const GoogleAuth = window.Capacitor.Plugins.GoogleAuth;
-                // LAZMI YAHAN APNI WEB CLIENT ID DALEN:
                 await GoogleAuth.initialize({
                     clientId: '21065686301-145no417sg9qudgkt619foccih0hnt11.apps.googleusercontent.com',
                     scopes: ['profile', 'email'],
+                    grantOfflineAccess: true
                 });
-                const googleUser = await GoogleAuth.signIn();
-                const cred = GoogleAuthProvider.credential(googleUser.authentication.idToken);
-                await signInWithCredential(auth, cred);
-            } else {
-                await signInWithPopup(auth, new GoogleAuthProvider());
-            }
-        } catch (e) { msg.innerText = "Error: " + JSON.stringify(e); console.error(e); }
+                const user = await GoogleAuth.signIn();
+                await signInWithCredential(auth, GoogleAuthProvider.credential(user.authentication.idToken));
+            } else { await signInWithPopup(auth, new GoogleAuthProvider()); }
+        } catch (e) { msg.innerText = "Error 10: Check SHA-1/Email Support"; }
     };
 
-    // --- EMAIL / PASSWORD LOGIN & SIGNUP ---
+    // Email Sign In
     document.getElementById('btn-auth').onclick = async () => {
-        const email = document.getElementById('email').value.trim();
-        const pass = document.getElementById('password').value.trim();
-        if(!email || !pass) return document.getElementById('msg').innerText = "Fill all fields.";
-        
-        document.getElementById('btn-auth').innerText = "Processing...";
+        const email = document.getElementById('email').value;
+        const pass = document.getElementById('password').value;
+        if(!email || !pass) return;
+        document.getElementById('btn-auth').innerText = "Working...";
         try {
             if (mode === 'signup') await createUserWithEmailAndPassword(auth, email, pass);
             else await signInWithEmailAndPassword(auth, email, pass);
         } catch(e) { 
-            document.getElementById('msg').innerText = e.message.replace("Firebase: ", ""); 
-            document.getElementById('btn-auth').innerText = (mode === 'login') ? 'Sign In' : 'Register Now';
+            document.getElementById('msg').innerText = e.message;
+            document.getElementById('btn-auth').innerText = mode==='login'?'Sign In':'Register';
         }
     };
 
-    // --- TOGGLE LOGIN / SIGNUP ---
     function toggleMode() {
         mode = (mode === 'login') ? 'signup' : 'login';
         document.getElementById('form-title').innerText = (mode === 'login') ? 'Sign In' : 'Create Account';
         document.getElementById('btn-auth').innerText = (mode === 'login') ? 'Sign In' : 'Register Now';
-        document.getElementById('toggle-box').innerHTML = (mode === 'login') ? 
-            'New to HealthCare Hub? <span id="switch-btn" style="color:var(--primary)">Join now</span>' : 
-            'Already have an account? <span id="switch-btn" style="color:var(--primary)">Sign in</span>';
+        document.getElementById('toggle-box').innerHTML = mode==='login' ? 'New? <span id="switch-btn" style="color:var(--primary)">Join now</span>' : 'Back? <span id="switch-btn" style="color:var(--primary)">Sign in</span>';
         document.getElementById('switch-btn').onclick = toggleMode;
-        document.getElementById('msg').innerText = "";
     }
     document.getElementById('switch-btn').onclick = toggleMode;
 
-    // --- CHECK USER STATE & ROUTING ---
+    // Check User
     onAuthStateChanged(auth, async (user) => {
         if (user) {
             const snap = await getDoc(doc(db, "users", user.uid));
-            if (snap.exists()) {
-                window.location.href = "home.html"; // Profile hai to home pe jao
-            } else {
-                document.getElementById('loader-overlay').style.display = 'none';
+            if (snap.exists()) window.location.href = "home.html";
+            else {
+                document.getElementById('loader').style.display = 'none';
                 document.getElementById('auth-ui').classList.add('hidden');
                 document.getElementById('profile-ui').classList.remove('hidden');
-                autoDetectLocation(); // Load hote hi location nikalo
+                autoDetectLocation();
             }
-        } else { document.getElementById('loader-overlay').style.display = 'none'; }
+        } else { document.getElementById('loader').style.display = 'none'; }
     });
 
-    // --- ROLE SELECTION LOGIC ---
+    // Role Select
     window.selectRole = (role) => {
         currentRole = role;
         document.getElementById('card-candidate').classList.toggle('active', role === 'candidate');
         document.getElementById('card-employer').classList.toggle('active', role === 'employer');
-        
         document.getElementById('form-candidate').classList.toggle('hidden', role !== 'candidate');
         document.getElementById('form-employer').classList.toggle('hidden', role !== 'employer');
     };
 
     // --- AUTO LOCATION DETECT ---
-    function autoDetectLocation() {
+    async function autoDetectLocation() {
+        const lMsg = document.getElementById('loc-msg');
+        lMsg.innerText = "📍 Detecting location...";
         if (navigator.geolocation) {
-            document.getElementById('loc-msg').innerText = "📍 Detecting your location...";
             navigator.geolocation.getCurrentPosition(async (pos) => {
                 try {
                     const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${pos.coords.latitude}&lon=${pos.coords.longitude}`);
                     const data = await res.json();
-                    document.getElementById('loc-city').value = data.address.city || data.address.town || data.address.county || "";
+                    document.getElementById('loc-city').value = data.address.city || data.address.town || "";
                     document.getElementById('loc-country').value = data.address.country || "";
-                    document.getElementById('loc-msg').innerText = "✅ Location detected automatically.";
-                } catch(e) { document.getElementById('loc-msg').innerText = "Location detect failed. Enter manually."; }
-            }, () => { document.getElementById('loc-msg').innerText = "Please enter location manually."; });
+                    lMsg.innerText = "✅ Location updated automatically.";
+                } catch(e) { lMsg.innerText = "Manual entry required."; }
+            }, () => { lMsg.innerText = "Permission denied. Enter manually."; });
         }
     }
 
-    // --- SAVE FINAL PROFILE ---
+    // Save Data
     document.getElementById('btn-save').onclick = async () => {
+        const user = auth.currentUser;
         const btn = document.getElementById('btn-save');
-        let profileData = {
-            uid: auth.currentUser.uid,
-            email: auth.currentUser.email,
-            role: currentRole,
-            city: document.getElementById('loc-city').value.trim(),
-            country: document.getElementById('loc-country').value.trim(),
+        const data = {
+            uid: user.uid, email: user.email, role: currentRole,
+            city: document.getElementById('loc-city').value,
+            country: document.getElementById('loc-country').value,
             createdAt: serverTimestamp()
         };
-
-        // Add Role specific data
         if(currentRole === 'candidate') {
-            profileData.displayName = document.getElementById('c-name').value.trim();
-            profileData.professionalDetail = document.getElementById('c-degree').value.trim();
-            profileData.experience = document.getElementById('c-exp').value.trim();
-            if(!profileData.displayName || !profileData.professionalDetail) return alert("Please fill Name and Degree");
+            data.name = document.getElementById('c-name').value;
+            data.degree = document.getElementById('c-degree').value;
         } else {
-            profileData.displayName = document.getElementById('e-name').value.trim(); // Hospital Name
-            profileData.contact = document.getElementById('e-contact').value.trim();
-            if(!profileData.displayName || !profileData.contact) return alert("Please fill Facility Name and Contact");
+            data.name = document.getElementById('e-name').value;
+            data.contact = document.getElementById('e-contact').value;
         }
-
-        if(!profileData.city) return alert("City is required.");
-
-        btn.innerText = "Saving Account..."; btn.disabled = true;
-        try {
-            await setDoc(doc(db, "users", auth.currentUser.uid), profileData);
-            window.location.href = "home.html"; // Data save karke Home par
-        } catch(e) {
-            alert("Error: " + e.message);
-            btn.innerText = "Save & Enter Portal"; btn.disabled = false;
-        }
+        
+        if(!data.name || !data.city) return alert("Please fill all fields.");
+        
+        btn.innerText = "Saving..."; btn.disabled = true;
+        await setDoc(doc(db, "users", user.uid), data);
+        window.location.href = "home.html";
     };
 </script>
 </body>

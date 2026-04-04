@@ -6,113 +6,150 @@
 
     <title>Near Jobs | Healthcare Network</title>
     <style>
-            /* Keyboard khulne par screen ko shrink/jump hone se rokne ke liye */
-        html, body { height: 100%; }
-
-        body { 
-            background-color: var(--bg-body); 
-            color: var(--text-main); 
-            padding-top: 80px; /* Header ke liye normal jagah */
-            padding-bottom: 75px; 
-            overflow-x: hidden; 
-        }
-
-        /* --- Header Fix: Normal Professional Size (Baghair Extra Gap) --- */
-        header { 
-            background-color: var(--bg-white); 
-            padding: 0 15px; /* Top padding 0 kar di taake gap na aaye */
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            position: fixed; 
-            top: 0; 
-            left: 0; 
-            width: 100%; 
-            height: 70px; /* Wapas normal height par set kar diya */
-            z-index: 1000; 
-            border-bottom: 1px solid var(--border-color); 
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05); 
-        }
-
-        :root { --primary-blue: #0a66c2; --hover-blue: #004182; --bg-white: #ffffff; --bg-body: #f3f2ef; --text-main: #000000e6; --text-secondary: #00000099; --border-color: #e0dfdc; --notif-red: #e11d48; }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-        body { background-color: var(--bg-body); color: var(--text-main); padding-top: 80px; padding-bottom: 75px; min-height: 100vh; overflow-x: hidden; }
-
-        /* --- Header Fix: Normal Professional Size --- */
-                body { background-color: var(--bg-body); color: var(--text-main); padding-top: calc(80px + env(safe-area-inset-top, 25px)); padding-bottom: 75px; min-height: 100vh; overflow-x: hidden; }
-
-        /* --- Header Fix: Professional Notch Support --- */
-        header { background-color: var(--bg-white); padding: env(safe-area-inset-top, 25px) 15px 0 15px; display: flex; justify-content: space-between; align-items: center; position: fixed; top: 0; left:0; width: 100%; height: calc(70px + env(safe-area-inset-top, 25px)); z-index: 1000; border-bottom: 1px solid var(--border-color); box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-
-        .logo-img { height: 42px !important; width: auto; cursor: pointer; object-fit: contain; }
-        .header-profile { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #e2e8f0; cursor: pointer; border: 1px solid var(--border-color); }
-
-        /* --- HIGH LEVEL SEARCH BAR --- */
-        .header-center { flex: 1; display: flex; justify-content: flex-end; align-items: center; padding-left: 15px; }
-        .search-wrap { display: flex; align-items: center; background: #eef3f8; border-radius: 25px; transition: 0.3s; padding: 0 12px; height: 42px; width: 100%; max-width: 250px; border: 1px solid transparent; }
-        .search-wrap:focus-within { border-color: var(--primary-blue); background: white; max-width: 300px; }
-        .search-input { border: none; background: transparent; outline: none; width: 100%; font-size: 14px; padding-left: 8px; color: var(--text-main); }
-        .glass-icon { color: var(--text-secondary); display: flex; align-items: center; }
-
-        /* --- Feed & Cards --- */
-        main { max-width: 580px; width: 100%; margin: 0 auto; padding: 0 10px; }
-        .post-card { background: var(--bg-white); border: 1px solid var(--border-color); border-radius: 12px; margin-bottom: 15px; padding-top: 15px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-        .post-header { display: flex; padding: 0 15px 12px; align-items: center; cursor: pointer; }
-        .post-avatar { width: 45px; height: 45px; border-radius: 50%; margin-right: 12px; border: 1px solid #eee; object-fit: cover; }
-        .user-name { font-size: 15px; font-weight: 700; color: var(--text-main); }
-        .post-loc-info { font-size: 11.5px; color: var(--text-secondary); font-weight: 500; }
-
-        .post-content { padding: 0 15px 12px; cursor: pointer; }
-        .post-title { font-size: 17px; font-weight: 700; color: var(--primary-blue); margin-bottom: 5px; }
-        .post-desc { font-size: 14.5px; line-height: 1.5; color: #333; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
-
-        /* --- Collage System --- */
-        .collage-box { display: grid; gap: 2px; background: #ddd; margin-top: 5px; cursor: pointer; }
-        .grid-1 img { width: 100%; height: 320px; object-fit: cover; }
-        .grid-2 { grid-template-columns: 1fr 1fr; }
-        .grid-2 img { width: 100%; height: 240px; object-fit: cover; }
-        .grid-3 { grid-template-columns: 1fr 1fr; grid-template-rows: 140px 140px; }
-        .grid-3 img:first-child { grid-row: span 2; height: 282px; width: 100%; object-fit: cover; }
-        .grid-3 img:not(:first-child) { height: 140px; width: 100%; object-fit: cover; }
-
-        /* --- Actions --- */
-        .stats-bar { padding: 12px 15px; display: flex; justify-content: space-between; font-size: 12px; color: var(--text-secondary); border-bottom: 1px solid #f1f1f1; }
-        .post-actions { display: flex; padding: 2px 0; border-bottom: 1px solid #f1f1f1; }
-        .action-btn { flex: 1; background: none; border: none; padding: 12px 0; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--text-secondary); font-size: 14px; font-weight: 600; }
-        .action-btn.liked { color: var(--primary-blue); }
-        .action-btn svg { width: 20px; height: 20px; fill: currentColor; }
-
-        /* --- Inline Comment Section --- */
-        .cmt-section { padding: 15px; background: #fafafa; border-top: 1px solid #eee; display: none; }
-        .cmt-list { max-height: 250px; overflow-y: auto; margin-bottom: 12px; }
-        .cmt-item { background: #fff; padding: 10px; border-radius: 8px; margin-bottom: 8px; border: 1px solid #eee; position: relative; }
-        .cmt-user { font-weight: 700; font-size: 13px; color: var(--primary-blue); margin-bottom: 2px; display: block; }
-        .cmt-txt { font-size: 13.5px; color: #333; line-height: 1.4; word-break: break-word;}
-        .cmt-ctrl { position: absolute; top: 8px; right: 8px; display: flex; gap: 10px; }
-        .cmt-btn { background: none; border: none; font-size: 10px; cursor: pointer; font-weight: 700; color: var(--text-secondary); }
-
-        .cmt-input-box { display: flex; gap: 10px; }
-        .cmt-input { flex: 1; padding: 10px 15px; border: 1px solid #ddd; border-radius: 20px; outline: none; font-size: 14px; }
-        .cmt-btn-send { background: var(--primary-blue); color: #fff; border: none; padding: 0 18px; border-radius: 20px; font-weight: 700; cursor: pointer; }
-/* Keyboard khulne par navbar hide karne ka fix */
-@media (max-height: 500px) {
-    .bottom-nav { 
-        display: none !important; 
-    }
+    :root { 
+    --primary-blue: #0a66c2; 
+    --hover-blue: #004182; 
+    --bg-white: #ffffff; 
+    --bg-body: #f3f2ef; 
+    --text-main: #191919; 
+    --text-secondary: #666666; 
+    --border-color: #e0dfdc; 
+    --notif-red: #e11d48; 
 }
 
+/* --- Global Reset & Keyboard Fix --- */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, system-ui, sans-serif; }
 
-        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--bg-white); display: flex; justify-content: space-around; padding: 8px 0 10px; border-top: 1px solid var(--border-color); z-index: 1000; }
-        .nav-link { position: relative; text-decoration: none; color: var(--text-secondary); display: flex; flex-direction: column; align-items: center; flex: 1; border: none; background: none; cursor: pointer; }
-        .nav-link.active { color: var(--primary-blue); }
-        .nav-link svg { width: 24px; height: 24px; fill: currentColor; }
-        .nav-link span { font-size: 10px; font-weight: 600; margin-top: 3px;}
-        .chat-badge { position: absolute; top: -3px; right: calc(50% - 18px); background-color: var(--notif-red); color: white; font-size: 9px; font-weight: bold; padding: 2px 5px; border-radius: 10px; border: 2px solid var(--bg-white); display: none; }
+html, body { 
+    height: 100%; width: 100%; 
+    overflow: hidden; /* Screen jump nahi karegi */
+    background-color: var(--bg-body);
+}
 
-        .loader-box { text-align: center; padding: 40px; }
-        .spinner { width: 35px; height: 35px; border: 3px solid #f3f3f3; border-top: 3px solid var(--primary-blue); border-radius: 50%; animation: spin 1s linear infinite; display: inline-block; }
-        @keyframes spin { 100% { transform: rotate(360deg); } }
-        .hidden { display: none !important; }
+body { display: flex; flex-direction: column; }
+
+/* --- Header: Clean & No Top Gap --- */
+header { 
+    background-color: var(--bg-white); 
+    padding: env(safe-area-inset-top, 0px) 15px 0 15px; 
+    display: flex; justify-content: space-between; align-items: center; 
+    position: fixed; top: 0; left: 0; width: 100%; 
+    height: calc(65px + env(safe-area-inset-top, 0px)); 
+    z-index: 1000; border-bottom: 1px solid var(--border-color); 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05); 
+}
+
+.logo-img { height: 36px !important; width: auto; object-fit: contain; }
+.header-profile { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border-color); object-fit: cover; }
+
+/* --- Search Bar --- */
+.header-center { flex: 1; display: flex; justify-content: flex-end; align-items: center; padding-left: 10px; }
+.search-wrap { 
+    display: flex; align-items: center; background: #eef3f8; 
+    border-radius: 20px; padding: 0 12px; height: 36px; 
+    width: 100%; max-width: 200px; transition: 0.3s;
+}
+.search-wrap:focus-within { background: #fff; border: 1px solid var(--primary-blue); max-width: 250px; }
+.search-input { border: none; background: transparent; outline: none; width: 100%; font-size: 14px; padding-left: 8px; }
+
+/* --- Main Feed Area --- */
+main { 
+    flex: 1; overflow-y: auto; width: 100%; max-width: 580px; margin: 0 auto; 
+    padding: calc(75px + env(safe-area-inset-top, 0px)) 12px 90px 12px; 
+    -webkit-overflow-scrolling: touch;
+}
+
+/* --- Post Cards (LinkedIn Style) --- */
+.post-card { 
+    background: var(--bg-white); border: 1px solid var(--border-color); 
+    border-radius: 12px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.08); 
+    overflow: hidden; 
+}
+
+.post-header { display: flex; padding: 12px 15px; align-items: center; }
+.post-avatar { width: 45px; height: 45px; border-radius: 50%; margin-right: 12px; border: 1px solid #eee; }
+.user-name { font-size: 15px; font-weight: 700; color: var(--text-main); }
+.post-loc-info { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+.post-content { padding: 5px 15px 12px; }
+.post-title { font-size: 17px; font-weight: 700; color: var(--primary-blue); margin-bottom: 5px; }
+.post-desc { font-size: 14.5px; line-height: 1.5; color: #333; }
+
+/* --- Collage System (Automatic Photos Layout) --- */
+.collage-box { display: grid; gap: 2px; background: #eee; margin-top: 5px; }
+.grid-1 img { width: 100%; height: auto; max-height: 400px; object-fit: cover; }
+.grid-2 { grid-template-columns: 1fr 1fr; }
+.grid-2 img { width: 100%; height: 240px; object-fit: cover; }
+.grid-3 { grid-template-columns: 1fr 1fr; grid-template-rows: 140px 140px; }
+.grid-3 img:first-child { grid-row: span 2; height: 282px; width: 100%; object-fit: cover; }
+.grid-3 img:not(:first-child) { height: 140px; width: 100%; object-fit: cover; }
+
+/* --- Stats & Interaction Buttons --- */
+.stats-bar { 
+    padding: 10px 15px; display: flex; justify-content: space-between; 
+    font-size: 12px; color: var(--text-secondary); border-bottom: 1px solid #f3f3f3; 
+}
+
+.post-actions { display: flex; border-bottom: 1px solid #f3f3f3; }
+.action-btn { 
+    flex: 1; background: none; border: none; padding: 12px 0; 
+    display: flex; align-items: center; justify-content: center; 
+    gap: 8px; color: var(--text-secondary); font-size: 13.5px; font-weight: 600; 
+    cursor: pointer; transition: 0.2s;
+}
+.action-btn.liked { color: var(--primary-blue); }
+.action-btn svg { width: 20px; height: 20px; fill: currentColor; }
+.action-btn:active { background-color: #f0f0f0; }
+
+/* --- Comments Section --- */
+.comment-section { padding: 15px; background: #fafafa; border-top: 1px solid #eee; display: none; }
+.cmt-list { max-height: 200px; overflow-y: auto; margin-bottom: 10px; }
+.cmt-item { background: #fff; padding: 10px; border-radius: 8px; margin-bottom: 8px; border: 1px solid #eee; }
+.cmt-user { font-weight: 700; font-size: 13px; color: var(--primary-blue); }
+.cmt-txt { font-size: 13.5px; color: #333; margin-top: 2px; }
+
+.cmt-input-box { display: flex; gap: 8px; align-items: center; }
+.cmt-input { 
+    flex: 1; padding: 10px 15px; border: 1px solid #ddd; 
+    border-radius: 20px; outline: none; font-size: 14px; background: #fff;
+}
+.cmt-btn-send { 
+    background: var(--primary-blue); color: #fff; border: none; 
+    padding: 8px 15px; border-radius: 20px; font-weight: 700; cursor: pointer;
+}
+
+/* --- Bottom Navigation --- */
+.bottom-nav { 
+    position: fixed; bottom: 0; left: 0; width: 100%; 
+    background: var(--bg-white); display: flex; justify-content: space-around; 
+    padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px)); 
+    border-top: 1px solid var(--border-color); z-index: 1000; 
+}
+.nav-link { 
+    text-decoration: none; color: var(--text-secondary); 
+    display: flex; flex-direction: column; align-items: center; 
+    flex: 1; font-size: 10px; font-weight: 600; cursor: pointer;
+}
+.nav-link.active { color: var(--primary-blue); }
+.nav-link svg { width: 24px; height: 24px; margin-bottom: 3px; fill: currentColor; }
+.chat-badge { 
+    position: absolute; top: -5px; right: 25%; background: var(--notif-red); 
+    color: white; font-size: 9px; padding: 2px 5px; border-radius: 10px; 
+    border: 2px solid #fff; font-weight: 800;
+}
+
+/* --- KEYBOARD HIDE FIX --- */
+@media (max-height: 550px) {
+    .bottom-nav { display: none !important; }
+    main { padding-bottom: 20px; }
+}
+
+/* Spinner */
+.loader-box { text-align: center; padding: 40px; }
+.spinner { width: 30px; height: 30px; border: 3px solid #f3f3f3; border-top: 3px solid var(--primary-blue); border-radius: 50%; animation: spin 1s linear infinite; display: inline-block; }
+@keyframes spin { 100% { transform: rotate(360deg); } }
+.hidden { display: none !important; }
+
     </style>
 </head>
 <body>
