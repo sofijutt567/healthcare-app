@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "21065686301",
+    "project_id": "jobs-45cc9",
+    "storage_bucket": "jobs-45cc9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:21065686301:android:76eb6052043d63315895f4",
+        "android_client_info": {
+          "package_name": "com.healthcare.hub"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAQvcZzE0f6a6AGao8QuL-Ono_40KONB_4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
