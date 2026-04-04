@@ -27,6 +27,7 @@ jobs:
 
       - name: Get SHA1 Fingerprint
         run: |
+          mkdir -p ~/.android && keytool -genkey -v -keystore ~/.android/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           cd android
           ./gradlew signingReport
 
@@ -41,4 +42,3 @@ jobs:
         with:
           name: HealthCare-App-Debug-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
-
