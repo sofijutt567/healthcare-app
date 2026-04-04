@@ -6,6 +6,34 @@
 
     <title>Near Jobs | Healthcare Network</title>
     <style>
+            /* Keyboard khulne par screen ko shrink/jump hone se rokne ke liye */
+        html, body { height: 100%; }
+
+        body { 
+            background-color: var(--bg-body); 
+            color: var(--text-main); 
+            padding-top: 80px; /* Header ke liye normal jagah */
+            padding-bottom: 75px; 
+            overflow-x: hidden; 
+        }
+
+        /* --- Header Fix: Normal Professional Size (Baghair Extra Gap) --- */
+        header { 
+            background-color: var(--bg-white); 
+            padding: 0 15px; /* Top padding 0 kar di taake gap na aaye */
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 70px; /* Wapas normal height par set kar diya */
+            z-index: 1000; 
+            border-bottom: 1px solid var(--border-color); 
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05); 
+        }
+
         :root { --primary-blue: #0a66c2; --hover-blue: #004182; --bg-white: #ffffff; --bg-body: #f3f2ef; --text-main: #000000e6; --text-secondary: #00000099; --border-color: #e0dfdc; --notif-red: #e11d48; }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
         body { background-color: var(--bg-body); color: var(--text-main); padding-top: 80px; padding-bottom: 75px; min-height: 100vh; overflow-x: hidden; }
