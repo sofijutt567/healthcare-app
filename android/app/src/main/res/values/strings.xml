@@ -4,4 +4,5 @@
     <string name="title_activity_main">HealthCare Hub</string>
     <string name="package_name">com.healthcare.hub</string>
     <string name="custom_url_scheme">com.healthcare.hub</string>
+    <string name="server_client_id">YAHAN_APNI_WEB_CLIENT_ID_DALEN</string>
 </resources>

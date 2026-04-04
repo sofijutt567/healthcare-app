@@ -152,13 +152,32 @@
     const db = getFirestore(app);
 
     // Native App Support Checker
-    let NativeGoogle = null;
-    if (window.Capacitor && window.Capacitor.isNativePlatform()) {
-        import('https://cdn.jsdelivr.net/npm/@codetrix-studio/capacitor-google-auth@latest/dist/esm/index.js').then(m => {
-            NativeGoogle = m.GoogleAuth;
-            NativeGoogle.initialize();
-        });
-    }
+        document.getElementById('btn-google').onclick = async () => {
+        document.getElementById('msg').innerText = "Opening Google Sign-in...";
+        try {
+            // Agar signup mode hai toh role save karein
+            if (mode === 'signup') selectedRole = document.getElementById('auth-role').value;
+
+            // Check karein ke app mobile mein chal rahi hai
+            if (window.Capacitor && window.Capacitor.isNativePlatform()) {
+                
+                // Yahan hum Asli Native Mobile Plugin use kar rahe hain
+                const googleUser = await Capacitor.Plugins.GoogleAuth.signIn();
+                
+                const cred = GoogleAuthProvider.credential(googleUser.authentication.idToken);
+                await signInWithCredential(auth, cred);
+                
+            } else {
+                // Agar browser mein hai toh web wala khule
+                await signInWithPopup(auth, new GoogleAuthProvider());
+            }
+        } catch (e) { 
+            // Agar koi error aaye toh screen par nazar aaye
+            document.getElementById('msg').innerText = "Error: " + JSON.stringify(e); 
+            console.error(e);
+        }
+    };
+
 
     // --- LOGIC VARIABLES ---
     let mode = 'login'; 
