@@ -5,80 +5,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>HealthCare Hub | Portal</title>
     <style>
-        :root {
-            --primary: #0a66c2;
-            --primary-hover: #004182;
-            --bg-page: #f3f2ef;
-            --text-main: #191919;
-            --text-grey: #666666;
-            --white: #ffffff;
-            --error: #df1111;
-        }
-
+        :root { --primary: #0a66c2; --primary-hover: #004182; --bg-page: #f3f2ef; --text-main: #191919; --text-grey: #666666; --white: #ffffff; --border: #dadce0; --error: #df1111; }
+        
+        /* Keyboard Squish Fix */
+        html, body { height: 100%; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         
-        body { 
-            background-color: var(--bg-page);
-            color: var(--text-main); 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            min-height: 100vh;
-            padding: calc(10px + env(safe-area-inset-top)) 15px calc(10px + env(safe-area-inset-bottom));
-        }
+        body { background-color: var(--bg-page); color: var(--text-main); display: flex; justify-content: center; align-items: center; padding: env(safe-area-inset-top, 15px) 15px env(safe-area-inset-bottom, 15px); }
+        
+        .card { background: var(--white); width: 100%; max-width: 420px; padding: 30px 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); text-align: center; max-height: 95vh; overflow-y: auto; }
+        
+        .logo-container { margin-bottom: 15px; }
+        .auth-logo { max-height: 45px; width: auto; }
+        h1 { font-size: 22px; font-weight: 700; margin-bottom: 5px; }
+        p.tagline { font-size: 14px; color: var(--text-grey); margin-bottom: 20px; }
 
-        .auth-card {
-            background: var(--white);
-            width: 100%;
-            max-width: 400px;
-            padding: 35px 25px;
-            border-radius: 10px; 
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-            text-align: center;
-        }
-
-        .logo-container { margin-bottom: 20px; }
-        .auth-logo { max-height: 50px; width: auto; }
-
-        h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; color: var(--text-main); }
-        p.tagline { font-size: 14px; color: var(--text-grey); margin-bottom: 25px; }
-
-        .btn-google {
-            width: 100%; padding: 12px; background: var(--white); color: var(--text-main); 
-            border: 1px solid #dadce0; border-radius: 25px; font-size: 15px; font-weight: 600;
-            cursor: pointer; display: flex; align-items: center; justify-content: center; 
-            gap: 12px; transition: 0.2s; margin-bottom: 20px;
-        }
-        .btn-google:hover { background: #f8f9fa; border-color: #d2e3fc; }
-        .btn-google svg { width: 18px; height: 18px; }
+        /* Google Button Fix */
+        .btn-google { width: 100%; padding: 12px; background: var(--white); color: var(--text-main); border: 1px solid var(--border); border-radius: 25px; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 20px; transition: 0.2s; }
+        .btn-google:hover { background: #f8f9fa; }
+        .btn-google svg { width: 22px; height: 22px; }
 
         .divider { display: flex; align-items: center; margin-bottom: 20px; color: #8e8e8e; font-size: 12px; }
         .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: #e0e0e0; }
-        .divider span { padding: 0 10px; font-weight: 600; }
+        .divider span { padding: 0 10px; }
 
         .form-group { text-align: left; margin-bottom: 15px; }
         label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: var(--text-main); }
-        
-        input, select {
-            width: 100%; padding: 12px; font-size: 15px; border: 1px solid #c2c2c2;
-            border-radius: 5px; outline: none; transition: 0.2s;
-        }
-        input:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+        input, select { width: 100%; padding: 12px; font-size: 14.5px; border: 1px solid var(--border); border-radius: 8px; outline: none; background: #fafafa; transition: 0.2s; }
+        input:focus, select:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 2px rgba(10, 102, 194, 0.2); }
 
-        .btn-main { 
-            width: 100%; padding: 14px; background: var(--primary); color: white; border: none; 
-            border-radius: 25px; font-size: 16px; font-weight: 700; cursor: pointer; transition: 0.2s; margin-top: 10px;
-        }
+        .btn-main { width: 100%; padding: 14px; background: var(--primary); color: white; border: none; border-radius: 25px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 10px; transition: 0.2s; }
         .btn-main:hover { background: var(--primary-hover); }
 
         .toggle-text { margin-top: 20px; font-size: 14px; color: var(--text-grey); }
-        .toggle-text span { color: var(--primary); font-weight: 700; cursor: pointer; text-decoration: none; }
-        .toggle-text span:hover { text-decoration: underline; }
+        .toggle-text span { color: var(--primary); font-weight: 700; cursor: pointer; }
 
-        /* Dynamic Role Selection styling */
-        .role-box { background: #f0f7ff; border: 1px solid #cce3ff; padding: 15px; border-radius: 8px; margin-bottom: 15px; text-align: left; }
-        .role-badge { background: #e8f3ff; color: var(--primary); padding: 10px; border-radius: 5px; font-weight: 600; font-size: 14px; margin-bottom: 20px; text-align: center; border: 1px solid var(--primary); }
-
+        /* Role Selection Cards */
+        .role-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        .role-card { border: 2px solid var(--border); border-radius: 10px; padding: 15px 10px; cursor: pointer; transition: 0.2s; background: #fafafa; }
+        .role-card.active { border-color: var(--primary); background: #f0f7ff; }
+        .role-card div { font-size: 24px; margin-bottom: 5px; }
+        .role-card span { font-size: 13px; font-weight: 600; color: var(--text-main); display: block; }
+        
         .hidden { display: none !important; }
 
         #loader-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--white); z-index: 10000; display: flex; justify-content: center; align-items: center; flex-direction: column; }
@@ -88,56 +56,60 @@
 </head>
 <body>
 
-<div id="loader-overlay"><div class="spinner"></div><p style="margin-top:15px; font-weight: 500; color: #666;">Connecting to HealthCare Hub...</p></div>
+<div id="loader-overlay"><div class="spinner"></div><p style="margin-top:15px; color:#666;">Connecting...</p></div>
 
-<div class="auth-card">
+<div class="card" id="auth-ui">
+    <div class="logo-container"><img src="images/logo.png" class="auth-logo" alt="Logo" onerror="this.style.display='none'"></div>
+    <h1 id="form-title">Sign In</h1>
+    <p class="tagline" id="form-desc">Welcome to your professional network</p>
+
+    <button class="btn-google" id="btn-google">
+        <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+        Continue with Google
+    </button>
+
+    <div class="divider"><span>OR</span></div>
+
+    <div class="form-group"><label>Email Address</label><input type="email" id="email" placeholder="name@example.com"></div>
+    <div class="form-group"><label>Password</label><input type="password" id="password" placeholder="At least 6 characters"></div>
     
-    <div id="auth-ui">
-        <div class="logo-container"><img src="images/logo.png" class="auth-logo" alt="Logo" onerror="this.style.display='none'"></div>
-        <h1 id="form-title">Sign In</h1>
-        <p class="tagline" id="form-desc">Welcome to your professional network</p>
+    <button class="btn-main" id="btn-auth">Sign In</button>
+    <p class="toggle-text" id="toggle-box">New to HealthCare Hub? <span id="switch-btn">Join now</span></p>
+    <p id="msg" style="color:var(--error); font-size:13px; margin-top:10px;"></p>
+</div>
 
-        <button class="btn-google" id="btn-google">
-            <svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
-            Continue with Google
-        </button>
+<div class="card hidden" id="profile-ui">
+    <h1>Complete Profile</h1>
+    <p class="tagline">Select your role and complete your profile</p>
 
-        <div class="divider"><span>OR</span></div>
-
-        <div id="signup-role-container" class="role-box hidden">
-            <label style="color: var(--primary);">I am registering as:</label>
-            <select id="auth-role">
-                <option value="candidate">Staff / Candidate (Looking for Job)</option>
-                <option value="employer">Hospital / Pharmacy (Hiring Staff)</option>
-            </select>
+    <label style="display:block; text-align:left; font-size:13px; font-weight:600; margin-bottom:8px;">I am a:</label>
+    <div class="role-cards">
+        <div class="role-card active" id="card-candidate" onclick="selectRole('candidate')">
+            <div>👨‍⚕️</div><span>Candidate / Staff</span>
         </div>
-
-        <div class="form-group"><label>Email Address</label><input type="email" id="email" placeholder="name@example.com"></div>
-        <div class="form-group"><label>Password</label><input type="password" id="password" placeholder="At least 6 characters"></div>
-        
-        <button class="btn-main" id="btn-auth">Sign In</button>
-        
-        <p class="toggle-text" id="toggle-box">
-            New to HealthCare Hub? <span id="switch-btn">Join now</span>
-        </p>
-        <p id="msg" style="color:var(--error); font-size:13px; margin-top:12px; font-weight: 500;"></p>
+        <div class="role-card" id="card-employer" onclick="selectRole('employer')">
+            <div>🏥</div><span>Hospital / Pharmacy</span>
+        </div>
     </div>
 
-    <div id="profile-ui" class="hidden">
-        <h2>Complete Setup</h2>
-        <p class="tagline">Final step to customize your experience</p>
-        
-        <div class="role-badge" id="display-role">Registering As: Candidate</div>
-
-        <div id="dynamic-fields"></div>
-
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-            <div class="form-group"><label>City</label><input type="text" id="p-city" placeholder="e.g. Shahkot"></div>
-            <div class="form-group"><label>Country</label><input type="text" id="p-country" value="Pakistan" readonly style="background:#f3f2ef;"></div>
-        </div>
-
-        <button class="btn-main" id="btn-save" style="margin-top: 15px;">Save & Enter Portal</button>
+    <div id="form-candidate">
+        <div class="form-group"><label>Full Name</label><input id="c-name" placeholder="Dr. / Mr. / Ms."></div>
+        <div class="form-group"><label>Degree / Profession</label><input id="c-degree" placeholder="e.g. MBBS, Pharmacist, Nurse"></div>
+        <div class="form-group"><label>Experience (Years)</label><input type="number" id="c-exp" placeholder="e.g. 2"></div>
     </div>
+
+    <div id="form-employer" class="hidden">
+        <div class="form-group"><label>Facility / Pharmacy Name</label><input id="e-name" placeholder="e.g. HealthCare Center"></div>
+        <div class="form-group"><label>Official Contact No.</label><input type="tel" id="e-contact" placeholder="03XX-XXXXXXX"></div>
+    </div>
+
+    <div style="display:flex; gap:10px; margin-top:10px;">
+        <div class="form-group" style="flex:1;"><label>City</label><input type="text" id="loc-city" placeholder="Detecting..."></div>
+        <div class="form-group" style="flex:1;"><label>Country</label><input type="text" id="loc-country" placeholder="Detecting..."></div>
+    </div>
+    <p id="loc-msg" style="font-size:11px; color:#16a34a; text-align:left; margin-top:-10px; margin-bottom:15px;"></p>
+
+    <button class="btn-main" id="btn-save">Save & Enter Portal</button>
 </div>
 
 <script type="module">
@@ -145,183 +117,137 @@
     import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithCredential, signInWithPopup, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
     import { getFirestore, doc, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-    // Firebase Init
     const fbConf = { apiKey: "AIzaSyD4Cfni7D2Kk_t6qeZ4jcWesIabnSM15mk", authDomain: "jobs-45cc9.firebaseapp.com", projectId: "jobs-45cc9", storageBucket: "jobs-45cc9.firebasestorage.app", messagingSenderId: "21065686301", appId: "1:21065686301:web:f461ea1b8aabe2fa5895f4" };
     const app = initializeApp(fbConf);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // Native App Support Checker
-        document.getElementById('btn-google').onclick = async () => {
-        document.getElementById('msg').innerText = "Opening Google Sign-in...";
-        try {
-            // Agar signup mode hai toh role save karein
-            if (mode === 'signup') selectedRole = document.getElementById('auth-role').value;
+    let mode = 'login'; 
+    let currentRole = 'candidate';
 
-            // Check karein ke app mobile mein chal rahi hai
+    // --- GOOGLE NATIVE LOGIN ---
+    document.getElementById('btn-google').onclick = async () => {
+        const msg = document.getElementById('msg');
+        msg.innerText = "Opening Google Sign-in...";
+        try {
             if (window.Capacitor && window.Capacitor.isNativePlatform()) {
-                
-                // Yahan hum Asli Native Mobile Plugin use kar rahe hain
-                const googleUser = await Capacitor.Plugins.GoogleAuth.signIn();
-                
+                const GoogleAuth = window.Capacitor.Plugins.GoogleAuth;
+                // LAZMI YAHAN APNI WEB CLIENT ID DALEN:
+                await GoogleAuth.initialize({
+                    clientId: '21065686301-145no417sg9qudgkt619foccih0hnt11.apps.googleusercontent.com',
+                    scopes: ['profile', 'email'],
+                });
+                const googleUser = await GoogleAuth.signIn();
                 const cred = GoogleAuthProvider.credential(googleUser.authentication.idToken);
                 await signInWithCredential(auth, cred);
-                
             } else {
-                // Agar browser mein hai toh web wala khule
                 await signInWithPopup(auth, new GoogleAuthProvider());
             }
-        } catch (e) { 
-            // Agar koi error aaye toh screen par nazar aaye
-            document.getElementById('msg').innerText = "Error: " + JSON.stringify(e); 
-            console.error(e);
-        }
+        } catch (e) { msg.innerText = "Error: " + JSON.stringify(e); console.error(e); }
     };
 
-
-    // --- LOGIC VARIABLES ---
-    let mode = 'login'; 
-    let selectedRole = 'candidate'; // Default role in memory
-
-    // --- UI TOGGLE FUNCTION (Login <-> Signup) ---
-    function toggleMode() {
-        mode = (mode === 'login') ? 'signup' : 'login';
-        
-        // Update Texts
-        document.getElementById('form-title').innerText = (mode === 'login') ? 'Sign In' : 'Create Account';
-        document.getElementById('form-desc').innerText = (mode === 'login') ? 'Welcome to your professional network' : 'Join the healthcare community';
-        document.getElementById('btn-auth').innerText = (mode === 'login') ? 'Sign In' : 'Register Now';
-        
-        // Show/Hide Role Box on Auth Page
-        const roleBox = document.getElementById('signup-role-container');
-        if (mode === 'signup') {
-            roleBox.classList.remove('hidden');
-        } else {
-            roleBox.classList.add('hidden');
-        }
-
-        // Switch Toggle Link Text
-        document.getElementById('toggle-box').innerHTML = (mode === 'login') ? 
-            'New to HealthCare Hub? <span id="switch-btn">Join now</span>' : 
-            'Already have an account? <span id="switch-btn">Sign in</span>';
-        
-        // Re-bind Click Event
-        document.getElementById('switch-btn').onclick = toggleMode;
-        document.getElementById('msg').innerText = ''; // Clear errors
-    }
-    document.getElementById('switch-btn').onclick = toggleMode;
-
-    // --- CHECK USER STATE ON LOAD ---
-    onAuthStateChanged(auth, async (user) => {
-        if (user) {
-            // Check if profile exists in Firestore
-            const snap = await getDoc(doc(db, "users", user.uid));
-            if (snap.exists()) {
-                window.location.href = "index.html"; // Profile ready, go home
-            } else {
-                // Profile incomplete! Proceed to Profile Form
-                document.getElementById('loader-overlay').style.display = 'none';
-                showProfileForm(); 
-            }
-        } else { 
-            // User not logged in, show Auth Screen
-            document.getElementById('loader-overlay').style.display = 'none'; 
-            document.getElementById('auth-ui').classList.remove('hidden');
-        }
-    });
-
-    // --- AUTH ACTIONS ---
+    // --- EMAIL / PASSWORD LOGIN & SIGNUP ---
     document.getElementById('btn-auth').onclick = async () => {
         const email = document.getElementById('email').value.trim();
         const pass = document.getElementById('password').value.trim();
-        if (!email || !pass) return document.getElementById('msg').innerText = "Please fill all fields.";
+        if(!email || !pass) return document.getElementById('msg').innerText = "Fill all fields.";
         
-        document.getElementById('msg').innerText = "Processing...";
-        document.getElementById('btn-auth').disabled = true;
-
+        document.getElementById('btn-auth').innerText = "Processing...";
         try {
-            if (mode === 'signup') {
-                // Save role selection in memory before creating account
-                selectedRole = document.getElementById('auth-role').value;
-                await createUserWithEmailAndPassword(auth, email, pass);
-            } else {
-                await signInWithEmailAndPassword(auth, email, pass);
-            }
+            if (mode === 'signup') await createUserWithEmailAndPassword(auth, email, pass);
+            else await signInWithEmailAndPassword(auth, email, pass);
         } catch(e) { 
-            document.getElementById('msg').innerText = e.message.replace("Firebase: ", "");
-            document.getElementById('btn-auth').disabled = false; 
+            document.getElementById('msg').innerText = e.message.replace("Firebase: ", ""); 
+            document.getElementById('btn-auth').innerText = (mode === 'login') ? 'Sign In' : 'Register Now';
         }
     };
 
-    document.getElementById('btn-google').onclick = async () => {
-        document.getElementById('msg').innerText = "Opening Google Sign-in...";
-        try {
-            // If user is signing up via Google, capture their selected role first
-            if (mode === 'signup') selectedRole = document.getElementById('auth-role').value;
+    // --- TOGGLE LOGIN / SIGNUP ---
+    function toggleMode() {
+        mode = (mode === 'login') ? 'signup' : 'login';
+        document.getElementById('form-title').innerText = (mode === 'login') ? 'Sign In' : 'Create Account';
+        document.getElementById('btn-auth').innerText = (mode === 'login') ? 'Sign In' : 'Register Now';
+        document.getElementById('toggle-box').innerHTML = (mode === 'login') ? 
+            'New to HealthCare Hub? <span id="switch-btn" style="color:var(--primary)">Join now</span>' : 
+            'Already have an account? <span id="switch-btn" style="color:var(--primary)">Sign in</span>';
+        document.getElementById('switch-btn').onclick = toggleMode;
+        document.getElementById('msg').innerText = "";
+    }
+    document.getElementById('switch-btn').onclick = toggleMode;
 
-            if (window.Capacitor && window.Capacitor.isNativePlatform() && NativeGoogle) {
-                const user = await NativeGoogle.signIn();
-                const cred = GoogleAuthProvider.credential(user.authentication.idToken);
-                await signInWithCredential(auth, cred);
+    // --- CHECK USER STATE & ROUTING ---
+    onAuthStateChanged(auth, async (user) => {
+        if (user) {
+            const snap = await getDoc(doc(db, "users", user.uid));
+            if (snap.exists()) {
+                window.location.href = "home.html"; // Profile hai to home pe jao
             } else {
-                await signInWithPopup(auth, new GoogleAuthProvider());
+                document.getElementById('loader-overlay').style.display = 'none';
+                document.getElementById('auth-ui').classList.add('hidden');
+                document.getElementById('profile-ui').classList.remove('hidden');
+                autoDetectLocation(); // Load hote hi location nikalo
             }
-        } catch (e) { 
-            document.getElementById('msg').innerText = "Auth Failed. Try again."; 
-            console.error(e);
-        }
+        } else { document.getElementById('loader-overlay').style.display = 'none'; }
+    });
+
+    // --- ROLE SELECTION LOGIC ---
+    window.selectRole = (role) => {
+        currentRole = role;
+        document.getElementById('card-candidate').classList.toggle('active', role === 'candidate');
+        document.getElementById('card-employer').classList.toggle('active', role === 'employer');
+        
+        document.getElementById('form-candidate').classList.toggle('hidden', role !== 'candidate');
+        document.getElementById('form-employer').classList.toggle('hidden', role !== 'employer');
     };
 
-    // --- DYNAMIC PROFILE RENDERING ---
-    function showProfileForm() {
-        document.getElementById('auth-ui').classList.add('hidden');
-        document.getElementById('profile-ui').classList.remove('hidden');
-
-        // Set Role Badge
-        const displayRole = (selectedRole === 'candidate') ? "Candidate / Medical Staff" : "Employer / Facility";
-        document.getElementById('display-role').innerText = `Registering As: ${displayRole}`;
-
-        // Render Fields dynamically based on Role
-        const fieldsBox = document.getElementById('dynamic-fields');
-        if (selectedRole === 'candidate') {
-            fieldsBox.innerHTML = `
-                <div class="form-group"><label>Full Name</label><input id="p-name" placeholder="Dr. / Mr. / Ms."></div>
-                <div class="form-group"><label>Degree / Qualification</label><input id="p-detail" placeholder="e.g. MBBS, Pharmacist, Nurse"></div>
-            `;
-        } else {
-            fieldsBox.innerHTML = `
-                <div class="form-group"><label>Facility / Pharmacy Name</label><input id="p-name" placeholder="e.g. HealthCare Center"></div>
-                <div class="form-group"><label>Official Contact No.</label><input id="p-detail" placeholder="03XX-XXXXXXX" type="tel"></div>
-            `;
+    // --- AUTO LOCATION DETECT ---
+    function autoDetectLocation() {
+        if (navigator.geolocation) {
+            document.getElementById('loc-msg').innerText = "📍 Detecting your location...";
+            navigator.geolocation.getCurrentPosition(async (pos) => {
+                try {
+                    const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${pos.coords.latitude}&lon=${pos.coords.longitude}`);
+                    const data = await res.json();
+                    document.getElementById('loc-city').value = data.address.city || data.address.town || data.address.county || "";
+                    document.getElementById('loc-country').value = data.address.country || "";
+                    document.getElementById('loc-msg').innerText = "✅ Location detected automatically.";
+                } catch(e) { document.getElementById('loc-msg').innerText = "Location detect failed. Enter manually."; }
+            }, () => { document.getElementById('loc-msg').innerText = "Please enter location manually."; });
         }
     }
 
     // --- SAVE FINAL PROFILE ---
     document.getElementById('btn-save').onclick = async () => {
         const btn = document.getElementById('btn-save');
-        const name = document.getElementById('p-name').value.trim();
-        const detail = document.getElementById('p-detail').value.trim();
-        const city = document.getElementById('p-city').value.trim();
+        let profileData = {
+            uid: auth.currentUser.uid,
+            email: auth.currentUser.email,
+            role: currentRole,
+            city: document.getElementById('loc-city').value.trim(),
+            country: document.getElementById('loc-country').value.trim(),
+            createdAt: serverTimestamp()
+        };
 
-        if(!name || !detail || !city) return alert("Please fill all profile fields.");
+        // Add Role specific data
+        if(currentRole === 'candidate') {
+            profileData.displayName = document.getElementById('c-name').value.trim();
+            profileData.professionalDetail = document.getElementById('c-degree').value.trim();
+            profileData.experience = document.getElementById('c-exp').value.trim();
+            if(!profileData.displayName || !profileData.professionalDetail) return alert("Please fill Name and Degree");
+        } else {
+            profileData.displayName = document.getElementById('e-name').value.trim(); // Hospital Name
+            profileData.contact = document.getElementById('e-contact').value.trim();
+            if(!profileData.displayName || !profileData.contact) return alert("Please fill Facility Name and Contact");
+        }
+
+        if(!profileData.city) return alert("City is required.");
 
         btn.innerText = "Saving Account..."; btn.disabled = true;
-        const user = auth.currentUser;
-        
         try {
-            await setDoc(doc(db, "users", user.uid), {
-                uid: user.uid,
-                email: user.email,
-                role: selectedRole, // Role stored from Auth screen
-                displayName: name,
-                professionalDetail: detail,
-                city: city,
-                country: "Pakistan",
-                createdAt: serverTimestamp()
-            });
-            window.location.href = "index.html"; // Success!
+            await setDoc(doc(db, "users", auth.currentUser.uid), profileData);
+            window.location.href = "home.html"; // Data save karke Home par
         } catch(e) {
-            alert("Error saving profile: " + e.message);
+            alert("Error: " + e.message);
             btn.innerText = "Save & Enter Portal"; btn.disabled = false;
         }
     };
