@@ -1,5 +1,13 @@
 {
   "appId": "com.healthcare.hub",
   "appName": "HealthCare Hub",
-  "webDir": "www"
+  "webDir": "www",
+  "plugins": {
+    "GoogleAuth": {
+      "scopes": ["profile", "email"],
+      "serverClientId": "21065686301-xxxx.apps.googleusercontent.com",
+      "forceCodeForRefreshToken": true
+    }
+  }
 }
+

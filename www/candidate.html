@@ -103,6 +103,12 @@
         .footer-links a { color: var(--text-secondary); text-decoration: none; font-size: 13px; font-weight: 600; }
         .footer-links a:hover { color: var(--primary-blue); }
         .footer-copy { font-size: 14px; color: var(--text-main); font-weight: 500; }
+/* Keyboard khulne par navbar hide karne ka fix */
+@media (max-height: 500px) {
+    .bottom-nav { 
+        display: none !important; 
+    }
+}
 
         /* --- Bottom Nav --- */
         .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: var(--bg-white); display: flex; justify-content: space-around; align-items: center; padding: 8px 0 10px; border-top: 1px solid var(--border-color); z-index: 1000; }
